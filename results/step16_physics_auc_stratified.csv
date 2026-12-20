@@ -1,0 +1,7 @@
+signal,scope,auc,n_harmful,n_benign
+anchor_dev,pooled_60runs,0.615595075239398,17,43
+anchor_dev,within_coral_20runs,0.9803921568627452,17,3
+mono_drop,pooled_60runs,0.38850889192886456,17,43
+mono_drop,within_coral_20runs,0.07843137254901962,17,3
+move_total,pooled_60runs,0.9521203830369357,17,43
+move_total,within_coral_20runs,0.3137254901960784,17,3

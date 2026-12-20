@@ -1,0 +1,66 @@
+item,scenario,x,n,rate,ci_lo,ci_hi,seed
+A_cp_protocol,FL->MN+WI,3,10,0.3,0.06673951117773445,0.6524528500599973,
+A_cp_protocol,L8->S2,5,5,1.0,0.4781762498950185,1.0,
+A_cp_protocol,MN+WI->FL,3,5,0.6,0.14663279963467313,0.9472550494736831,
+A_cp_protocol,S2->L8,4,5,0.8,0.2835820638819105,0.9949492366205319,
+A_cp_nontemporal,FL->MN+WI,19,30,0.6333333333333333,0.4385598490119575,0.8007013749879656,
+A_cp_nontemporal,L8->S2,19,20,0.95,0.7512672372279723,0.9987349105020502,
+A_cp_nontemporal,MN+WI->FL,10,10,1.0,0.6915028921812392,1.0,
+A_cp_nontemporal,S2->L8,10,20,0.5,0.2719578495607918,0.7280421504392082,
+B_batch_accounting,FL->MN+WI,0,23,23.0,2.0,21.0,0
+B_batch_accounting,FL->MN+WI,0,23,22.0,2.0,21.0,1
+B_batch_accounting,FL->MN+WI,0,23,23.0,2.0,21.0,2
+B_batch_accounting,FL->MN+WI,0,23,22.0,2.0,21.0,3
+B_batch_accounting,FL->MN+WI,0,23,22.0,2.0,21.0,4
+B_batch_accounting,L8->S2,2,14,11.0,1.0,13.0,0
+B_batch_accounting,L8->S2,0,14,13.0,1.0,13.0,1
+B_batch_accounting,L8->S2,0,14,13.0,1.0,13.0,2
+B_batch_accounting,L8->S2,0,14,13.0,1.0,13.0,3
+B_batch_accounting,L8->S2,1,14,12.0,1.0,13.0,4
+B_batch_accounting,MN+WI->FL,0,10,10.0,1.0,9.0,0
+B_batch_accounting,MN+WI->FL,0,10,10.0,1.0,9.0,1
+B_batch_accounting,MN+WI->FL,0,10,9.0,1.0,9.0,2
+B_batch_accounting,MN+WI->FL,0,10,9.0,1.0,9.0,3
+B_batch_accounting,MN+WI->FL,0,10,9.0,1.0,9.0,4
+B_batch_accounting,S2->L8,1,14,12.0,1.0,13.0,0
+B_batch_accounting,S2->L8,3,14,10.0,1.0,13.0,1
+B_batch_accounting,S2->L8,1,14,12.0,1.0,13.0,2
+B_batch_accounting,S2->L8,0,14,13.0,1.0,13.0,3
+B_batch_accounting,S2->L8,1,14,13.0,1.0,13.0,4
+C_twosided_holm,MDN carrier|FL->MN+WI,3,5,3.0,,3.4536505818855614e-06,adabn
+C_twosided_holm,MDN carrier|FL->MN+WI,2,5,2.0,,3.0667418773388115e-06,coral
+C_twosided_holm,MDN carrier|FL->MN+WI,0,5,0.0,,1.0,srtta
+C_twosided_holm,MDN carrier|FL->MN+WI,0,5,0.0,,0.6896831338160704,srtta_theta
+C_twosided_holm,MDN carrier|FL->MN+WI,4,5,4.0,,0.0036887373800331,tent
+C_twosided_holm,MDN carrier|L8->S2,5,5,5.0,,2.975612338250153e-07,adabn
+C_twosided_holm,MDN carrier|L8->S2,4,5,4.0,,3.461524667610281e-07,coral
+C_twosided_holm,MDN carrier|L8->S2,0,5,0.0,,1.0,srtta
+C_twosided_holm,MDN carrier|L8->S2,0,5,0.0,,8.04709271870694e-05,srtta_theta
+C_twosided_holm,MDN carrier|L8->S2,3,5,3.0,,4.203210117710538e-05,tent
+C_twosided_holm,MDN carrier|MN+WI->FL,1,5,1.0,,0.6428996906478109,adabn
+C_twosided_holm,MDN carrier|MN+WI->FL,5,5,5.0,,0.0053073340504238,coral
+C_twosided_holm,MDN carrier|MN+WI->FL,0,5,0.0,,1.0,srtta
+C_twosided_holm,MDN carrier|MN+WI->FL,0,5,0.0,,0.0054092846271401,srtta_theta
+C_twosided_holm,MDN carrier|MN+WI->FL,1,5,1.0,,1.0,tent
+C_twosided_holm,MDN carrier|S2->L8,0,5,0.0,,0.9324050620402689,adabn
+C_twosided_holm,MDN carrier|S2->L8,5,5,5.0,,0.0025769990916156,coral
+C_twosided_holm,MDN carrier|S2->L8,0,5,0.0,,1.0,srtta
+C_twosided_holm,MDN carrier|S2->L8,1,5,1.0,,0.002314684454766,srtta_theta
+C_twosided_holm,MDN carrier|S2->L8,1,5,1.0,,1.0,tent
+C_twosided_holm,RF carrier|FL->MN+WI,5,5,5.0,,5.147055242002306e-29,coral
+C_twosided_holm,RF carrier|FL->MN+WI,0,5,0.0,,0.3418841661804272,pl_iter
+C_twosided_holm,RF carrier|FL->MN+WI,0,5,0.0,,0.7958315698854459,pl_single
+C_twosided_holm,RF carrier|L8->S2,1,5,0.0,,0.4900836429895904,coral
+C_twosided_holm,RF carrier|L8->S2,0,5,0.0,,1.0,pl_iter
+C_twosided_holm,RF carrier|L8->S2,0,5,0.0,,1.0,pl_single
+C_twosided_holm,RF carrier|MN+WI->FL,5,5,5.0,,5.080144833795098e-19,coral
+C_twosided_holm,RF carrier|MN+WI->FL,0,5,0.0,,1.0,pl_iter
+C_twosided_holm,RF carrier|MN+WI->FL,0,5,0.0,,1.0,pl_single
+C_twosided_holm,RF carrier|S2->L8,1,5,1.0,,0.059371018136755,coral
+C_twosided_holm,RF carrier|S2->L8,0,5,0.0,,1.0,pl_iter
+C_twosided_holm,RF carrier|S2->L8,4,5,4.0,,0.000144807152138,pl_single
+D_composition_linkage,L8->S2,14,1,0.24080732065382351,0.4069221033345364,0.24080732065382351,
+D_composition_linkage,S2->L8,14,9,0.6812902145664862,0.007299232643567936,0.5500117014606516,
+D_composition_linkage,MN+WI->FL,10,2,0.4351941398892446,0.208748630087588,0.08703882797784893,
+D_composition_linkage,FL->MN+WI,23,7,-0.6270712590124885,0.0013632099549665887,-0.6039365912042608,
+E_pair_sites,paired,1561,2219,1.4215246636771302,1.0,6.0,

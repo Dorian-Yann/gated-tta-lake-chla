@@ -1,0 +1,7 @@
+{
+  "gate15_reversal_evidence": true,
+  "gate16": "PASS",
+  "best_auc": 0.9521203830369357,
+  "n_runs": 60,
+  "n_harmful": 17
+}

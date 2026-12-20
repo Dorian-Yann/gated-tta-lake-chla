@@ -1,0 +1,7 @@
+baseline,direction,feasible_interval,feasible,min_harm_trusted,at_min_t,beneficial_trusted_at_min,signal_range
+B1 seg-mean drift fd,<t,none,False,0,-inf,0,"[0.2812,1.144]"
+B2 seg-max drift fd,<t,none,False,0,-inf,0,"[0.4927,2.025]"
+B3 seg-P90 drift fd,<t,none,False,0,-inf,0,"[0.3592,1.772]"
+B4 seg-mean gain-ratio,>=t,"[0.6054,0.6246]",True,0,0.6054361828295656,2,"[0.09322,0.6246]"
+B5 coherence only,<t,"[0.02665,0.3083]",True,0,-inf,0,"[0.01848,1]"
+B6 seg-median gain-ratio only,>=t,none,False,0,inf,0,"[0.1107,0.6807]"

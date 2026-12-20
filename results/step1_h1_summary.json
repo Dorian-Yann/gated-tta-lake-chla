@@ -1,0 +1,61 @@
+{
+  "step1_rows": [
+    {
+      "experiment": "within_sensor",
+      "setting": "Landsat",
+      "n": 2219,
+      "r2": 0.330746128965999,
+      "rmse_log": 0.4233827935451898,
+      "mae_log": 0.3234374131441877,
+      "median_ape": 55.41831968519452
+    },
+    {
+      "experiment": "within_sensor",
+      "setting": "Sentinel-2",
+      "n": 2219,
+      "r2": 0.3335325189647824,
+      "rmse_log": 0.422500512467433,
+      "mae_log": 0.3234732417271401,
+      "median_ape": 54.91454506917053
+    },
+    {
+      "experiment": "cross_sensor",
+      "setting": "Landsat -> Sentinel-2",
+      "n": 2219,
+      "r2": 0.16659941914080567,
+      "rmse_log": 0.4724595778862015,
+      "mae_log": 0.37379302812056914,
+      "median_ape": 63.12906649857243
+    },
+    {
+      "experiment": "cross_sensor",
+      "setting": "Sentinel-2 -> Landsat",
+      "n": 2219,
+      "r2": 0.08701114243983632,
+      "rmse_log": 0.4945047832919461,
+      "mae_log": 0.3912920247778589,
+      "median_ape": 77.56283896041369
+    },
+    {
+      "experiment": "spatial_transfer",
+      "setting": "Landsat: MN+WI -> FL",
+      "n": 1295,
+      "r2": 0.17488113020916685,
+      "rmse_log": 0.5261607908075882,
+      "mae_log": 0.4128221308931099,
+      "median_ape": 67.66369289847552
+    },
+    {
+      "experiment": "spatial_transfer",
+      "setting": "Landsat: FL -> MN+WI",
+      "n": 3625,
+      "r2": 0.1870153850751506,
+      "rmse_log": 0.46021749536894624,
+      "mae_log": 0.3544922767454014,
+      "median_ape": 59.48286088187026
+    }
+  ],
+  "h1_best_single": 0.8027529445376832,
+  "h1_best_combined": 0.7979735258940567,
+  "verdict": "CONTINUE"
+}

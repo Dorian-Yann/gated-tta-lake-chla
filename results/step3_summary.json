@@ -1,0 +1,99 @@
+{
+  "c1_pooled": {
+    "pool": "POOLED",
+    "n_batches": 647,
+    "rmse_gated": 0.4661000440706262,
+    "rmse_frozen": 0.46845641628030416,
+    "median_dMSE": 0.0,
+    "p_less": 9.122277414774609e-05,
+    "gate_better": true
+  },
+  "c1_scenario": [
+    {
+      "pool": "FL->MN+WI",
+      "n_batches": 251,
+      "rmse_gated": 0.4447370685935655,
+      "rmse_frozen": 0.4447370685935655,
+      "median_dMSE": 0.0,
+      "p_less": NaN,
+      "gate_better": false
+    },
+    {
+      "pool": "L8->S2",
+      "n_batches": 150,
+      "rmse_gated": 0.4654097449345023,
+      "rmse_frozen": 0.47547648888210226,
+      "median_dMSE": -0.008386003295933545,
+      "p_less": 9.122277414774609e-05,
+      "gate_better": true
+    },
+    {
+      "pool": "MN+WI->FL",
+      "n_batches": 95,
+      "rmse_gated": 0.5187286733399442,
+      "rmse_frozen": 0.5187286733399442,
+      "median_dMSE": 0.0,
+      "p_less": NaN,
+      "gate_better": false
+    },
+    {
+      "pool": "S2->L8",
+      "n_batches": 151,
+      "rmse_gated": 0.4673847510639458,
+      "rmse_frozen": 0.4673847510639458,
+      "median_dMSE": 0.0,
+      "p_less": NaN,
+      "gate_better": false
+    }
+  ],
+  "c2_ok": true,
+  "c2_max_reject_clean": 0.06451612903225806,
+  "c3_p_less": 0.0003258330403069556,
+  "c3_table": [
+    {
+      "scenario": "FL->MN+WI",
+      "harm_uncond": 0.33725490196078434,
+      "harm_adapt_only": 0.33725490196078434,
+      "harm_gated": 0.0
+    },
+    {
+      "scenario": "L8->S2",
+      "harm_uncond": 0.12258064516129033,
+      "harm_adapt_only": 0.12258064516129033,
+      "harm_gated": 0.12258064516129033
+    },
+    {
+      "scenario": "MN+WI->FL",
+      "harm_uncond": 0.3789473684210526,
+      "harm_adapt_only": 0.3789473684210526,
+      "harm_gated": 0.0
+    },
+    {
+      "scenario": "S2->L8",
+      "harm_uncond": 0.367741935483871,
+      "harm_adapt_only": 0.367741935483871,
+      "harm_gated": 0.0
+    }
+  ],
+  "coherence_by_scenario": {
+    "FL->MN+WI": 0.6627943109246409,
+    "L8->S2": 0.2938651275806592,
+    "MN+WI->FL": 0.9389074589541352,
+    "S2->L8": 0.8414952448014474
+  },
+  "runtime_min": 5.023436200618744,
+  "design": {
+    "TAU_C": 0.65,
+    "KAPPA": 0.4,
+    "harm_delta": 0.02,
+    "batch": 64,
+    "Y_range_ugL": [
+      0.01,
+      700
+    ],
+    "tau": {
+      "t_drift": "q90 FD_calib",
+      "t_reject": "q25 FD_corrupt_calib"
+    }
+  }
+}

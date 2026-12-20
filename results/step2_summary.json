@@ -1,0 +1,17 @@
+{
+  "smoke": false,
+  "device": "cuda",
+  "carrier_ok_all": true,
+  "reversal_evidence": true,
+  "nn_pool_best_auc": 0.7773892773892774,
+  "n_runs": 120,
+  "n_harmful": 22,
+  "runtime_min": 7.73,
+  "assumptions": {
+    "optimizer": "Adam",
+    "lambda_phys": 0.1,
+    "tent_lr": 0.001,
+    "K": 3,
+    "batch_stream": 64
+  }
+}

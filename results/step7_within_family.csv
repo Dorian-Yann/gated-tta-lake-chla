@@ -1,0 +1,3 @@
+rule,segments_trusted,harm_rate_on_trusted,worst_seed_harm
+family-name lookup (trust all L8->S2),5,0.01538461538461538,0.0769230769230769
+"audit conjunction (c, gain-ratio)",4,0.0,0.0

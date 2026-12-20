@@ -1,0 +1,5 @@
+fold,dev_n,dev_harmful,dev_beneficial,ho_harmful,ho_beneficial,dev_feasible_cells,dev_feasible_frac,t_star,k_star,margin_max,margin_median,margin_q10,derived_ho_trusted_segments,derived_ho_trusted_harmful,derived_ho_trusted_beneficial,derived_ho_verdicts_match_fulldata,adopted_in_feasible,dev_safety_only_cells,adopted_ho_trusted_segments,adopted_ho_trusted_harmful,adopted_ho_trusted_beneficial,adopted_ho_verdicts_match_fulldata
+FL->MN+WI,15,11,4,5,0,9893,0.6757052113926645,0.52,0.1,0.2226365004531468,0.06873029029546218,-0.02905534184083646,4,4,0,False,True,10917,0,0,0,True
+L8->S2,15,15,0,1,4,0,0.0,,,,,,-1,-1,-1,False,False,-1,4,0,4,True
+MN+WI->FL,15,11,4,5,0,8042,0.5492794208045898,0.48,0.39,0.17994465815916327,0.04373029029546227,-0.0400553418408367,0,0,0,True,True,9066,0,0,0,True
+S2->L8,15,11,4,5,0,8117,0.5544020217198279,0.48,0.39,0.17994465815916327,0.04411387762160371,-0.035055341840836696,0,0,0,True,True,9141,0,0,0,True

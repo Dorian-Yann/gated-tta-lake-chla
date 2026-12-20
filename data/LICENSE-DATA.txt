@@ -1,0 +1,23 @@
+Derived data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+This licence applies to the derived tables in this package:
+
+  data/matchups_all.csv
+  data/s2_matchups.csv
+  data/mn_only.csv
+  out/*.csv
+  figures/*.png
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided that you give appropriate credit, link to the licence,
+and indicate if changes were made.
+
+The Python code in src/ is licensed separately under the MIT licence; see the
+LICENSE file.
+
+The source observations and imagery are not covered by these licences. In-situ
+chlorophyll-a records come from the Water Quality Portal (USGS and EPA) and
+imagery from the USGS Landsat programme and the ESA Copernicus programme; their
+own terms of use apply. The scripts in src/ document how those sources were
+queried and processed.

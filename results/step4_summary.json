@@ -1,0 +1,79 @@
+{
+  "c1": [
+    {
+      "pool": "POOLED",
+      "n_batches": 271,
+      "rmse_gated": 0.4765448169374351,
+      "rmse_frozen": 0.48585847072152655,
+      "p_less": 8.556075439215546e-10,
+      "p_holm": NaN
+    },
+    {
+      "pool": "FL->MN+WI",
+      "n_batches": 105,
+      "rmse_gated": 0.4768204516583598,
+      "rmse_frozen": 0.4768204516583598,
+      "p_less": NaN,
+      "p_holm": NaN
+    },
+    {
+      "pool": "L8->S2",
+      "n_batches": 62,
+      "rmse_gated": 0.47357320294246835,
+      "rmse_frozen": 0.5144396586892557,
+      "p_less": 8.556075439215546e-10,
+      "p_holm": 8.556075439215546e-10
+    },
+    {
+      "pool": "MN+WI->FL",
+      "n_batches": 45,
+      "rmse_gated": 0.4788875090283958,
+      "rmse_frozen": 0.4788875090283958,
+      "p_less": NaN,
+      "p_holm": NaN
+    },
+    {
+      "pool": "S2->L8",
+      "n_batches": 59,
+      "rmse_gated": 0.4772359349326671,
+      "rmse_frozen": 0.4772359349326671,
+      "p_less": NaN,
+      "p_holm": NaN
+    }
+  ],
+  "c2_ok": true,
+  "c3_p_less": 0.00020701231900031988,
+  "c3_table": [
+    {
+      "scenario": "FL->MN+WI",
+      "harm_uncond": 0.22857142857142856,
+      "harm_gated": 0.0
+    },
+    {
+      "scenario": "L8->S2",
+      "harm_uncond": 0.015384615384615385,
+      "harm_gated": 0.0
+    },
+    {
+      "scenario": "MN+WI->FL",
+      "harm_uncond": 0.22222222222222224,
+      "harm_gated": 0.0
+    },
+    {
+      "scenario": "S2->L8",
+      "harm_uncond": 0.36923076923076925,
+      "harm_gated": 0.0
+    }
+  ],
+  "trusted": {
+    "FL->MN+WI": 0.0,
+    "L8->S2": 0.8,
+    "MN+WI->FL": 0.0,
+    "S2->L8": 0.0
+  },
+  "runtime_min": 2.3287749727567038,
+  "protocol": {
+    "t0": "2023-01-01",
+    "buffer_km": 10.0
+  }
+}

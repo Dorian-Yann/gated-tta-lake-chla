@@ -1,0 +1,5 @@
+scenario,n_batches,n_corrupt,n_corrupt_isolated,reject_rate_corrupt,reject_rate_corrupt_worst_seed,reject_rate_clean,reject_rate_clean_worst_seed
+FL->MN+WI,115,10,3,0.3,0.0,0.0,0.0
+L8->S2,70,5,5,1.0,1.0,0.046153846153846156,0.15384615384615385
+MN+WI->FL,50,5,3,0.6,0.0,0.0,0.0
+S2->L8,70,5,4,0.8,0.0,0.09230769230769231,0.23076923076923078
