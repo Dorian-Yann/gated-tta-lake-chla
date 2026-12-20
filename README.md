@@ -1,5 +1,7 @@
 # Gated Three-State Test-Time Adaptation for Lake Chlorophyll-a Retrieval
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25466751.svg)](https://doi.org/10.5281/zenodo.25466751)
+
 Code and results for the manuscript **"When to adapt, refuse, or stay frozen:
 a gated three-state deployment framework for lake chlorophyll-a retrieval"**
 (under review). The gate audits each deployment segment with two label-free
