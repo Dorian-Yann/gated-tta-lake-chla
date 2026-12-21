@@ -75,6 +75,8 @@ tables without retraining the earlier ones. Main stages:
 | Stabilized (SAR-style) executor swap | `step17_stabilized.py` | `step17_stabilized_runs.csv` |
 | SAR hyperparameter sweep + harm-threshold sweep | `step17b_sar_scan.py` | `step17b_sar_scan.csv`, `step17b_harm_delta_sweep.csv` |
 | Agency-restricted composition linkage | `step17c_agency_linkage.py` | `step17c_agency_linkage.csv` |
+| Faithful SAR variant (batch-statistics prediction) + 2x2 decomposition | `step17d_sar_batchstats.py` | `step17d_sar_batchstats_runs.csv`, `step17d_sar_bs_scan.csv` |
+| E0-quantile check under the faithful prediction path | `step17e_e0_check.py` | `step17e_e0_check.csv` |
 | Manuscript figures | `mdpi_figures.py`, `fig1_schematic.py` | `results/mdpi/*.png` |
 
 Auxiliary scripts: `step3_figures.py`, `step4_figures.py` (figure drafts),
