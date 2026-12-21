@@ -71,6 +71,10 @@ tables without retraining the earlier ones. Main stages:
 | Statistics bundle (CI, accounting, two-sided+Holm, composition, pairing) | `step13_quickstats.py` | `step13_quickstats.csv` |
 | Calibrated thresholds + window sensitivity | `step14_rerun.py` | `step14_calibrated_thresholds.csv`, `step14_coherence_windows.csv` |
 | Site-blocked correlation variants | `step14b_rho_blocked.py` | `step14b_rho_blocked.csv` |
+| Label-agency QC + AC residual screen | `step17a_label_ac_qc.py` | `step17_label_qc.csv`, `step17_ac_screen.csv` |
+| Stabilized (SAR-style) executor swap | `step17_stabilized.py` | `step17_stabilized_runs.csv` |
+| SAR hyperparameter sweep + harm-threshold sweep | `step17b_sar_scan.py` | `step17b_sar_scan.csv`, `step17b_harm_delta_sweep.csv` |
+| Agency-restricted composition linkage | `step17c_agency_linkage.py` | `step17c_agency_linkage.csv` |
 | Manuscript figures | `mdpi_figures.py`, `fig1_schematic.py` | `results/mdpi/*.png` |
 
 Auxiliary scripts: `step3_figures.py`, `step4_figures.py` (figure drafts),
