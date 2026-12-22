@@ -1,0 +1,5 @@
+scenario,n_src_sites,n_tgt_sites,n_overlap_sites,n_tgt_samples,n_tgt_from_overlap,pct_tgt_from_overlap
+L8->S2,1094,731,264,848,324,0.38207547169811323
+S2->L8,1094,731,264,848,324,0.38207547169811323
+MN+WI->FL,1370,620,0,637,0,0.0
+FL->MN+WI,626,1011,0,1450,0,0.0

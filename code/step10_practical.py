@@ -56,6 +56,11 @@ def main():
     date_pair = paired["date"]
     bpl = np.column_stack([paired["refl_blue"], paired["refl_green"],
                            paired["refl_red"], paired["refl_nir08"]]).astype(float)
+    # S2 侧原始波段：S2->L8 的源域是 Sentinel-2，校准抖动增强必须用源域自己的波段，
+    # 与 step4_protocol.py / step18_variants.py 一致（此前误用 bpl，导致本表的
+    # frozen 载具与正文 Table 3 的 S2->L8 冻结载体不是同一个模型）。
+    bps = np.column_stack([paired["s2_B02"], paired["s2_B03"],
+                           paired["s2_B04"], paired["s2_B08"]]).astype(float)
 
     df = l1.dropna(subset=["chla", "refl_blue", "refl_green", "refl_red", "refl_nir08"]).copy()
     X_all = s2.feats(df["refl_blue"], df["refl_green"], df["refl_red"], df["refl_nir08"])
@@ -76,7 +81,7 @@ def main():
         "L8->S2": (X_l1[pre_p], y_pair[pre_p], X_s2[post_p], y_pair[post_p],
                    site_pair[pre_p], bpl[pre_p], X_s2[pre_p], y_pair[pre_p]),
         "S2->L8": (X_s2[pre_p], y_pair[pre_p], X_l1[post_p], y_pair[post_p],
-                   site_pair[pre_p], bpl[pre_p], X_l1[pre_p], y_pair[pre_p]),
+                   site_pair[pre_p], bps[pre_p], X_l1[pre_p], y_pair[pre_p]),
         "MN+WI->FL": (X_all[m_mnwi & pre_a], y_all[m_mnwi & pre_a],
                       X_all[(state == "FL") & post_a], y_all[(state == "FL") & post_a],
                       site_all[m_mnwi & pre_a], ba[m_mnwi & pre_a],

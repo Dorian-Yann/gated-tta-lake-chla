@@ -1,0 +1,3 @@
+arm,n_batches,harm_rate,rmse
+true_unconditional_on_covered,271,0.21033210332103322,0.4775394028584576
+frozen_on_covered,271,0.0,0.48585847072152655

@@ -15,7 +15,7 @@ The manuscript sources are not part of this release.
 ## Contents
 
 ```
-code/               24 Python scripts (pipeline + figures)
+code/               41 Python scripts (pipeline + figures)
 data/
   README.md           provenance of the matchup tables (companion data package)
   LICENSE-DATA.txt    CC BY 4.0 licence covering the derived matchup tables
@@ -77,6 +77,7 @@ tables without retraining the earlier ones. Main stages:
 | Agency-restricted composition linkage | `step17c_agency_linkage.py` | `step17c_agency_linkage.csv` |
 | Faithful SAR variant (batch-statistics prediction) + 2x2 decomposition | `step17d_sar_batchstats.py` | `step17d_sar_batchstats_runs.csv`, `step17d_sar_bs_scan.csv` |
 | E0-quantile check under the faithful prediction path | `step17e_e0_check.py` | `step17e_e0_check.csv` |
+| Protocol-sensitivity suite: 9 full re-run variants, leak-controlled recomputation, harmonized-label gate, online (causal) audit, adopted-point margin and momentum tradeoff, measurement-chain checks | `step18_variants.py`, `step18_recompute.py`, `step18_analyze.py`, `step18_measchain.py`, `step18_thresholds.py`, `step18_harmonized_gate.py`, `step18_protocol_table.py`, `step18_protocol_summary.py`, `step18_secmat.py` | `step18_*.csv` |
 | Manuscript figures | `mdpi_figures.py`, `fig1_schematic.py` | `results/mdpi/*.png` |
 
 Auxiliary scripts: `step3_figures.py`, `step4_figures.py` (figure drafts),

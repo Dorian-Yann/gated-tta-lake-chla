@@ -1,0 +1,192 @@
+[date_sorted/adabn L8->S2 seed0] 7s n_src=898 n_tgt=848 coh=0.458 gr=0.63 trusted=True RMSE fr/un/gt=0.546/0.457/0.452 harm un/gt=0.0%/0.0% adp=12 rej=1
+[date_sorted/adabn L8->S2 seed1] 5s n_src=931 n_tgt=848 coh=0.780 gr=0.67 trusted=False RMSE fr/un/gt=0.501/0.460/0.501 harm un/gt=0.0%/0.0% adp=0 rej=0
+[date_sorted/adabn L8->S2 seed2] 6s n_src=916 n_tgt=848 coh=0.173 gr=0.63 trusted=True RMSE fr/un/gt=0.513/0.450/0.450 harm un/gt=0.0%/0.0% adp=13 rej=0
+[date_sorted/adabn L8->S2 seed3] 7s n_src=869 n_tgt=848 coh=0.470 gr=0.67 trusted=True RMSE fr/un/gt=0.537/0.453/0.453 harm un/gt=0.0%/0.0% adp=13 rej=0
+[date_sorted/adabn L8->S2 seed4] 10s n_src=924 n_tgt=848 coh=0.198 gr=0.64 trusted=True RMSE fr/un/gt=0.485/0.440/0.435 harm un/gt=0.0%/0.0% adp=12 rej=1
+[date_sorted/adabn S2->L8 seed0] 10s n_src=898 n_tgt=848 coh=0.988 gr=0.45 trusted=False RMSE fr/un/gt=0.482/0.479/0.482 harm un/gt=38.5%/0.0% adp=0 rej=0
+[date_sorted/adabn S2->L8 seed1] 10s n_src=931 n_tgt=848 coh=0.531 gr=0.51 trusted=True RMSE fr/un/gt=0.455/0.482/0.482 harm un/gt=61.5%/61.5% adp=13 rej=0
+[date_sorted/adabn S2->L8 seed2] 12s n_src=916 n_tgt=848 coh=0.850 gr=0.50 trusted=False RMSE fr/un/gt=0.467/0.479/0.467 harm un/gt=61.5%/0.0% adp=0 rej=0
+[date_sorted/adabn S2->L8 seed3] 10s n_src=869 n_tgt=848 coh=0.912 gr=0.54 trusted=False RMSE fr/un/gt=0.466/0.482/0.466 harm un/gt=61.5%/0.0% adp=0 rej=0
+[date_sorted/adabn S2->L8 seed4] 8s n_src=924 n_tgt=848 coh=0.995 gr=0.55 trusted=False RMSE fr/un/gt=0.489/0.466/0.489 harm un/gt=23.1%/0.0% adp=0 rej=0
+[date_sorted/adabn MN+WI->FL seed0] 10s n_src=1338 n_tgt=637 coh=1.000 gr=0.25 trusted=False RMSE fr/un/gt=0.490/0.499/0.490 harm un/gt=44.4%/0.0% adp=0 rej=0
+[date_sorted/adabn MN+WI->FL seed1] 9s n_src=1358 n_tgt=637 coh=0.957 gr=0.21 trusted=False RMSE fr/un/gt=0.484/0.495/0.484 harm un/gt=55.6%/0.0% adp=0 rej=0
+[date_sorted/adabn MN+WI->FL seed2] 7s n_src=1359 n_tgt=637 coh=1.000 gr=0.22 trusted=False RMSE fr/un/gt=0.479/0.495/0.479 harm un/gt=55.6%/0.0% adp=0 rej=0
+[date_sorted/adabn MN+WI->FL seed3] 7s n_src=1415 n_tgt=637 coh=1.000 gr=0.17 trusted=False RMSE fr/un/gt=0.471/0.487/0.471 harm un/gt=55.6%/0.0% adp=0 rej=0
+[date_sorted/adabn MN+WI->FL seed4] 15s n_src=1399 n_tgt=637 coh=1.000 gr=0.20 trusted=False RMSE fr/un/gt=0.465/0.477/0.465 harm un/gt=22.2%/0.0% adp=0 rej=0
+[date_sorted/adabn FL->MN+WI seed0] 5s n_src=281 n_tgt=1450 coh=0.741 gr=0.41 trusted=False RMSE fr/un/gt=0.488/0.480/0.488 harm un/gt=38.1%/0.0% adp=0 rej=0
+[date_sorted/adabn FL->MN+WI seed1] 2s n_src=271 n_tgt=1450 coh=0.060 gr=0.32 trusted=False RMSE fr/un/gt=0.477/0.484/0.477 harm un/gt=19.0%/0.0% adp=0 rej=0
+[date_sorted/adabn FL->MN+WI seed2] 2s n_src=314 n_tgt=1450 coh=0.351 gr=0.28 trusted=False RMSE fr/un/gt=0.463/0.460/0.463 harm un/gt=19.0%/0.0% adp=0 rej=0
+[date_sorted/adabn FL->MN+WI seed3] 4s n_src=285 n_tgt=1450 coh=0.637 gr=0.43 trusted=True RMSE fr/un/gt=0.473/0.475/0.468 harm un/gt=19.0%/9.5% adp=9 rej=0
+[date_sorted/adabn FL->MN+WI seed4] 4s n_src=291 n_tgt=1450 coh=0.504 gr=0.34 trusted=False RMSE fr/un/gt=0.482/0.487/0.482 harm un/gt=23.8%/0.0% adp=0 rej=0
+
+saved step18_var_date_sorted_runs.csv / _batches.csv
+
+runtime=2.49 min
+[site_blocked/adabn L8->S2 seed0] 6s n_src=256 n_tgt=848 coh=0.600 gr=0.69 trusted=True RMSE fr/un/gt=0.604/0.517/0.517 harm un/gt=0.0%/0.0% adp=13 rej=0
+[site_blocked/adabn L8->S2 seed1] 3s n_src=268 n_tgt=848 coh=0.038 gr=0.62 trusted=True RMSE fr/un/gt=0.535/0.490/0.494 harm un/gt=0.0%/0.0% adp=11 rej=0
+[site_blocked/adabn L8->S2 seed2] 3s n_src=273 n_tgt=848 coh=0.160 gr=0.65 trusted=True RMSE fr/un/gt=0.531/0.485/0.488 harm un/gt=0.0%/0.0% adp=12 rej=0
+[site_blocked/adabn L8->S2 seed3] 6s n_src=271 n_tgt=848 coh=0.383 gr=0.69 trusted=True RMSE fr/un/gt=0.615/0.515/0.518 harm un/gt=0.0%/0.0% adp=12 rej=0
+[site_blocked/adabn L8->S2 seed4] 3s n_src=249 n_tgt=848 coh=0.452 gr=0.60 trusted=True RMSE fr/un/gt=0.657/0.528/0.543 harm un/gt=0.0%/0.0% adp=10 rej=0
+[site_blocked/adabn S2->L8 seed0] 3s n_src=256 n_tgt=848 coh=0.801 gr=0.62 trusted=False RMSE fr/un/gt=0.497/0.489/0.497 harm un/gt=15.4%/0.0% adp=0 rej=0
+[site_blocked/adabn S2->L8 seed1] 5s n_src=268 n_tgt=848 coh=0.281 gr=0.60 trusted=True RMSE fr/un/gt=0.479/0.487/0.484 harm un/gt=15.4%/7.7% adp=10 rej=0
+[site_blocked/adabn S2->L8 seed2] 2s n_src=273 n_tgt=848 coh=0.816 gr=0.58 trusted=False RMSE fr/un/gt=0.482/0.474/0.482 harm un/gt=15.4%/0.0% adp=0 rej=0
+[site_blocked/adabn S2->L8 seed3] 5s n_src=271 n_tgt=848 coh=0.594 gr=0.60 trusted=True RMSE fr/un/gt=0.458/0.494/0.489 harm un/gt=69.2%/61.5% adp=11 rej=0
+[site_blocked/adabn S2->L8 seed4] 3s n_src=249 n_tgt=848 coh=0.396 gr=0.58 trusted=True RMSE fr/un/gt=0.470/0.481/0.479 harm un/gt=23.1%/23.1% adp=12 rej=0
+[site_blocked/adabn MN+WI->FL seed0] 10s n_src=1338 n_tgt=637 coh=1.000 gr=0.26 trusted=False RMSE fr/un/gt=0.487/0.491/0.487 harm un/gt=22.2%/0.0% adp=0 rej=0
+[site_blocked/adabn MN+WI->FL seed1] 9s n_src=1358 n_tgt=637 coh=0.974 gr=0.21 trusted=False RMSE fr/un/gt=0.480/0.488/0.480 harm un/gt=22.2%/0.0% adp=0 rej=0
+[site_blocked/adabn MN+WI->FL seed2] 7s n_src=1359 n_tgt=637 coh=1.000 gr=0.16 trusted=False RMSE fr/un/gt=0.486/0.493/0.486 harm un/gt=22.2%/0.0% adp=0 rej=0
+[site_blocked/adabn MN+WI->FL seed3] 8s n_src=1415 n_tgt=637 coh=1.000 gr=0.15 trusted=False RMSE fr/un/gt=0.473/0.481/0.473 harm un/gt=22.2%/0.0% adp=0 rej=0
+[site_blocked/adabn MN+WI->FL seed4] 16s n_src=1399 n_tgt=637 coh=0.960 gr=0.18 trusted=False RMSE fr/un/gt=0.468/0.471/0.468 harm un/gt=22.2%/0.0% adp=0 rej=0
+[site_blocked/adabn FL->MN+WI seed0] 5s n_src=281 n_tgt=1450 coh=0.738 gr=0.11 trusted=False RMSE fr/un/gt=0.494/0.481/0.494 harm un/gt=23.8%/0.0% adp=0 rej=0
+[site_blocked/adabn FL->MN+WI seed1] 3s n_src=271 n_tgt=1450 coh=0.308 gr=0.11 trusted=False RMSE fr/un/gt=0.471/0.475/0.471 harm un/gt=14.3%/0.0% adp=0 rej=0
+[site_blocked/adabn FL->MN+WI seed2] 3s n_src=314 n_tgt=1450 coh=0.310 gr=0.19 trusted=False RMSE fr/un/gt=0.471/0.477/0.471 harm un/gt=33.3%/0.0% adp=0 rej=0
+[site_blocked/adabn FL->MN+WI seed3] 4s n_src=285 n_tgt=1450 coh=0.415 gr=0.21 trusted=False RMSE fr/un/gt=0.471/0.462/0.471 harm un/gt=19.0%/0.0% adp=0 rej=0
+[site_blocked/adabn FL->MN+WI seed4] 4s n_src=291 n_tgt=1450 coh=0.503 gr=0.20 trusted=False RMSE fr/un/gt=0.476/0.470/0.476 harm un/gt=23.8%/0.0% adp=0 rej=0
+
+saved step18_var_site_blocked_runs.csv / _batches.csv
+
+runtime=1.78 min
+[sensor_lc0809/adabn L8->S2 seed0] 7s n_src=588 n_tgt=676 coh=0.322 gr=0.63 trusted=True RMSE fr/un/gt=0.574/0.497/0.497 harm un/gt=10.0%/10.0% adp=10 rej=0
+[sensor_lc0809/adabn L8->S2 seed1] 8s n_src=600 n_tgt=676 coh=0.662 gr=0.63 trusted=False RMSE fr/un/gt=0.505/0.475/0.505 harm un/gt=0.0%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn L8->S2 seed2] 3s n_src=579 n_tgt=676 coh=0.440 gr=0.62 trusted=True RMSE fr/un/gt=0.569/0.486/0.479 harm un/gt=0.0%/0.0% adp=7 rej=2
+[sensor_lc0809/adabn L8->S2 seed3] 7s n_src=596 n_tgt=676 coh=0.584 gr=0.64 trusted=True RMSE fr/un/gt=0.511/0.463/0.463 harm un/gt=0.0%/0.0% adp=10 rej=0
+[sensor_lc0809/adabn L8->S2 seed4] 4s n_src=606 n_tgt=676 coh=0.157 gr=0.67 trusted=True RMSE fr/un/gt=0.503/0.474/0.472 harm un/gt=0.0%/0.0% adp=9 rej=1
+[sensor_lc0809/adabn S2->L8 seed0] 7s n_src=588 n_tgt=676 coh=0.998 gr=0.55 trusted=False RMSE fr/un/gt=0.470/0.489/0.470 harm un/gt=60.0%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn S2->L8 seed1] 5s n_src=600 n_tgt=676 coh=0.914 gr=0.49 trusted=False RMSE fr/un/gt=0.494/0.481/0.496 harm un/gt=30.0%/0.0% adp=0 rej=1
+[sensor_lc0809/adabn S2->L8 seed2] 5s n_src=579 n_tgt=676 coh=1.000 gr=0.53 trusted=False RMSE fr/un/gt=0.477/0.481/0.491 harm un/gt=30.0%/0.0% adp=0 rej=3
+[sensor_lc0809/adabn S2->L8 seed3] 5s n_src=596 n_tgt=676 coh=1.000 gr=0.50 trusted=False RMSE fr/un/gt=0.464/0.481/0.468 harm un/gt=40.0%/0.0% adp=0 rej=1
+[sensor_lc0809/adabn S2->L8 seed4] 8s n_src=606 n_tgt=676 coh=0.615 gr=0.60 trusted=True RMSE fr/un/gt=0.470/0.473/0.476 harm un/gt=30.0%/30.0% adp=9 rej=1
+[sensor_lc0809/adabn MN+WI->FL seed0] 7s n_src=862 n_tgt=559 coh=1.000 gr=0.14 trusted=False RMSE fr/un/gt=0.486/0.503/0.486 harm un/gt=37.5%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn MN+WI->FL seed1] 7s n_src=831 n_tgt=559 coh=1.000 gr=0.18 trusted=False RMSE fr/un/gt=0.476/0.505/0.476 harm un/gt=62.5%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn MN+WI->FL seed2] 8s n_src=888 n_tgt=559 coh=0.963 gr=0.31 trusted=False RMSE fr/un/gt=0.470/0.488/0.470 harm un/gt=37.5%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn MN+WI->FL seed3] 4s n_src=869 n_tgt=559 coh=1.000 gr=0.16 trusted=False RMSE fr/un/gt=0.480/0.504/0.480 harm un/gt=50.0%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn MN+WI->FL seed4] 9s n_src=864 n_tgt=559 coh=1.000 gr=0.33 trusted=False RMSE fr/un/gt=0.475/0.500/0.475 harm un/gt=50.0%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn FL->MN+WI seed0] 3s n_src=207 n_tgt=1137 coh=1.000 gr=0.41 trusted=False RMSE fr/un/gt=0.487/0.498/0.487 harm un/gt=18.8%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn FL->MN+WI seed1] 3s n_src=192 n_tgt=1137 coh=1.000 gr=0.62 trusted=False RMSE fr/un/gt=0.505/0.508/0.505 harm un/gt=25.0%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn FL->MN+WI seed2] 3s n_src=184 n_tgt=1137 coh=1.000 gr=0.56 trusted=False RMSE fr/un/gt=0.447/0.462/0.447 harm un/gt=31.2%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn FL->MN+WI seed3] 3s n_src=189 n_tgt=1137 coh=1.000 gr=0.69 trusted=False RMSE fr/un/gt=0.477/0.462/0.477 harm un/gt=18.8%/0.0% adp=0 rej=0
+[sensor_lc0809/adabn FL->MN+WI seed4] 3s n_src=201 n_tgt=1137 coh=1.000 gr=0.64 trusted=False RMSE fr/un/gt=0.491/0.473/0.491 harm un/gt=25.0%/0.0% adp=0 rej=0
+
+saved step18_var_sensor_lc0809_runs.csv / _batches.csv
+
+runtime=1.81 min
+[nvalid13/adabn L8->S2 seed0] 13s n_src=835 n_tgt=754 coh=0.300 gr=0.66 trusted=True RMSE fr/un/gt=0.544/0.477/0.478 harm un/gt=0.0%/0.0% adp=10 rej=1
+[nvalid13/adabn L8->S2 seed1] 8s n_src=852 n_tgt=754 coh=0.062 gr=0.71 trusted=True RMSE fr/un/gt=0.517/0.471/0.471 harm un/gt=0.0%/0.0% adp=11 rej=0
+[nvalid13/adabn L8->S2 seed2] 11s n_src=828 n_tgt=754 coh=0.346 gr=0.74 trusted=True RMSE fr/un/gt=0.524/0.472/0.472 harm un/gt=0.0%/0.0% adp=11 rej=0
+[nvalid13/adabn L8->S2 seed3] 5s n_src=866 n_tgt=754 coh=0.875 gr=0.61 trusted=False RMSE fr/un/gt=0.488/0.459/0.488 harm un/gt=9.1%/0.0% adp=0 rej=0
+[nvalid13/adabn L8->S2 seed4] 7s n_src=852 n_tgt=754 coh=0.525 gr=0.70 trusted=True RMSE fr/un/gt=0.523/0.480/0.480 harm un/gt=0.0%/0.0% adp=11 rej=0
+[nvalid13/adabn S2->L8 seed0] 9s n_src=835 n_tgt=754 coh=1.000 gr=0.51 trusted=False RMSE fr/un/gt=0.456/0.472/0.463 harm un/gt=63.6%/0.0% adp=0 rej=1
+[nvalid13/adabn S2->L8 seed1] 13s n_src=852 n_tgt=754 coh=0.944 gr=0.53 trusted=False RMSE fr/un/gt=0.459/0.468/0.471 harm un/gt=36.4%/0.0% adp=0 rej=2
+[nvalid13/adabn S2->L8 seed2] 5s n_src=828 n_tgt=754 coh=0.753 gr=0.51 trusted=False RMSE fr/un/gt=0.457/0.461/0.471 harm un/gt=36.4%/0.0% adp=0 rej=2
+[nvalid13/adabn S2->L8 seed3] 10s n_src=866 n_tgt=754 coh=0.128 gr=0.59 trusted=True RMSE fr/un/gt=0.446/0.461/0.473 harm un/gt=45.5%/36.4% adp=9 rej=2
+[nvalid13/adabn S2->L8 seed4] 8s n_src=852 n_tgt=754 coh=0.901 gr=0.57 trusted=False RMSE fr/un/gt=0.461/0.464/0.461 harm un/gt=27.3%/0.0% adp=0 rej=0
+[nvalid13/adabn MN+WI->FL seed0] 5s n_src=1268 n_tgt=450 coh=1.000 gr=0.20 trusted=False RMSE fr/un/gt=0.480/0.489/0.480 harm un/gt=28.6%/0.0% adp=0 rej=0
+[nvalid13/adabn MN+WI->FL seed1] 5s n_src=1188 n_tgt=450 coh=1.000 gr=0.16 trusted=False RMSE fr/un/gt=0.480/0.492/0.480 harm un/gt=42.9%/0.0% adp=0 rej=0
+[nvalid13/adabn MN+WI->FL seed2] 7s n_src=1219 n_tgt=450 coh=1.000 gr=0.19 trusted=False RMSE fr/un/gt=0.491/0.491/0.491 harm un/gt=28.6%/0.0% adp=0 rej=0
+[nvalid13/adabn MN+WI->FL seed3] 8s n_src=1226 n_tgt=450 coh=0.979 gr=0.20 trusted=False RMSE fr/un/gt=0.473/0.475/0.473 harm un/gt=28.6%/0.0% adp=0 rej=0
+[nvalid13/adabn MN+WI->FL seed4] 6s n_src=1166 n_tgt=450 coh=0.915 gr=0.25 trusted=False RMSE fr/un/gt=0.459/0.483/0.459 harm un/gt=42.9%/0.0% adp=0 rej=0
+[nvalid13/adabn FL->MN+WI seed0] 3s n_src=255 n_tgt=1270 coh=1.000 gr=0.03 trusted=False RMSE fr/un/gt=0.449/0.459/0.451 harm un/gt=27.8%/0.0% adp=0 rej=1
+[nvalid13/adabn FL->MN+WI seed1] 3s n_src=232 n_tgt=1270 coh=1.000 gr=0.38 trusted=False RMSE fr/un/gt=0.465/0.495/0.465 harm un/gt=55.6%/0.0% adp=0 rej=0
+[nvalid13/adabn FL->MN+WI seed2] 2s n_src=201 n_tgt=1270 coh=0.267 gr=0.32 trusted=False RMSE fr/un/gt=0.465/0.482/0.465 harm un/gt=50.0%/0.0% adp=0 rej=0
+[nvalid13/adabn FL->MN+WI seed3] 3s n_src=213 n_tgt=1270 coh=0.327 gr=0.29 trusted=False RMSE fr/un/gt=0.451/0.476/0.451 harm un/gt=50.0%/0.0% adp=0 rej=0
+[nvalid13/adabn FL->MN+WI seed4] 2s n_src=252 n_tgt=1270 coh=0.004 gr=0.18 trusted=False RMSE fr/un/gt=0.455/0.449/0.455 harm un/gt=33.3%/0.0% adp=0 rej=0
+
+saved step18_var_nvalid13_runs.csv / _batches.csv
+
+runtime=2.22 min
+[nvalid20/adabn L8->S2 seed0] 7s n_src=740 n_tgt=677 coh=0.068 gr=0.67 trusted=True RMSE fr/un/gt=0.528/0.493/0.493 harm un/gt=0.0%/0.0% adp=10 rej=0
+[nvalid20/adabn L8->S2 seed1] 9s n_src=769 n_tgt=677 coh=0.502 gr=0.67 trusted=True RMSE fr/un/gt=0.501/0.470/0.470 harm un/gt=0.0%/0.0% adp=10 rej=0
+[nvalid20/adabn L8->S2 seed2] 5s n_src=764 n_tgt=677 coh=0.072 gr=0.71 trusted=True RMSE fr/un/gt=0.510/0.481/0.481 harm un/gt=10.0%/10.0% adp=10 rej=0
+[nvalid20/adabn L8->S2 seed3] 14s n_src=758 n_tgt=677 coh=0.598 gr=0.64 trusted=True RMSE fr/un/gt=0.523/0.484/0.484 harm un/gt=0.0%/0.0% adp=10 rej=0
+[nvalid20/adabn L8->S2 seed4] 5s n_src=735 n_tgt=677 coh=0.149 gr=0.64 trusted=True RMSE fr/un/gt=0.517/0.470/0.470 harm un/gt=0.0%/0.0% adp=10 rej=0
+[nvalid20/adabn S2->L8 seed0] 11s n_src=740 n_tgt=677 coh=0.140 gr=0.56 trusted=True RMSE fr/un/gt=0.444/0.469/0.469 harm un/gt=60.0%/60.0% adp=10 rej=0
+[nvalid20/adabn S2->L8 seed1] 6s n_src=769 n_tgt=677 coh=0.923 gr=0.59 trusted=False RMSE fr/un/gt=0.463/0.484/0.475 harm un/gt=40.0%/0.0% adp=0 rej=3
+[nvalid20/adabn S2->L8 seed2] 9s n_src=764 n_tgt=677 coh=0.934 gr=0.58 trusted=False RMSE fr/un/gt=0.458/0.481/0.463 harm un/gt=60.0%/0.0% adp=0 rej=1
+[nvalid20/adabn S2->L8 seed3] 10s n_src=758 n_tgt=677 coh=0.802 gr=0.62 trusted=False RMSE fr/un/gt=0.450/0.458/0.454 harm un/gt=20.0%/0.0% adp=0 rej=1
+[nvalid20/adabn S2->L8 seed4] 6s n_src=735 n_tgt=677 coh=0.049 gr=0.60 trusted=True RMSE fr/un/gt=0.457/0.475/0.475 harm un/gt=50.0%/50.0% adp=10 rej=0
+[nvalid20/adabn MN+WI->FL seed0] 7s n_src=1169 n_tgt=353 coh=1.000 gr=0.30 trusted=False RMSE fr/un/gt=0.460/0.485/0.460 harm un/gt=60.0%/0.0% adp=0 rej=0
+[nvalid20/adabn MN+WI->FL seed1] 9s n_src=1116 n_tgt=353 coh=1.000 gr=0.24 trusted=False RMSE fr/un/gt=0.490/0.496/0.490 harm un/gt=40.0%/0.0% adp=0 rej=0
+[nvalid20/adabn MN+WI->FL seed2] 7s n_src=1036 n_tgt=353 coh=1.000 gr=0.27 trusted=False RMSE fr/un/gt=0.457/0.490/0.457 harm un/gt=40.0%/0.0% adp=0 rej=0
+[nvalid20/adabn MN+WI->FL seed3] 10s n_src=1087 n_tgt=353 coh=1.000 gr=0.23 trusted=False RMSE fr/un/gt=0.492/0.483/0.492 harm un/gt=20.0%/0.0% adp=0 rej=0
+[nvalid20/adabn MN+WI->FL seed4] 9s n_src=1148 n_tgt=353 coh=1.000 gr=0.27 trusted=False RMSE fr/un/gt=0.458/0.493/0.458 harm un/gt=40.0%/0.0% adp=0 rej=0
+[nvalid20/adabn FL->MN+WI seed0] 4s n_src=217 n_tgt=1121 coh=1.000 gr=0.85 trusted=False RMSE fr/un/gt=0.448/0.457/0.448 harm un/gt=37.5%/0.0% adp=0 rej=0
+[nvalid20/adabn FL->MN+WI seed1] 5s n_src=179 n_tgt=1121 coh=1.000 gr=0.00 trusted=False RMSE fr/un/gt=0.448/0.460/0.448 harm un/gt=43.8%/0.0% adp=0 rej=0
+[nvalid20/adabn FL->MN+WI seed2] 4s n_src=202 n_tgt=1121 coh=1.000 gr=0.48 trusted=False RMSE fr/un/gt=0.445/0.458/0.445 harm un/gt=37.5%/0.0% adp=0 rej=0
+[nvalid20/adabn FL->MN+WI seed3] 3s n_src=190 n_tgt=1121 coh=1.000 gr=0.49 trusted=False RMSE fr/un/gt=0.455/0.477/0.455 harm un/gt=43.8%/0.0% adp=0 rej=0
+[nvalid20/adabn FL->MN+WI seed4] 3s n_src=190 n_tgt=1121 coh=1.000 gr=0.11 trusted=False RMSE fr/un/gt=0.476/0.474/0.476 harm un/gt=18.8%/0.0% adp=0 rej=0
+
+saved step18_var_nvalid20_runs.csv / _batches.csv
+
+runtime=2.37 min
+[tier2_drop/adabn L8->S2 seed0] 7s n_src=898 n_tgt=848 coh=0.145 gr=0.57 trusted=True RMSE fr/un/gt=0.549/0.485/0.480 harm un/gt=0.0%/0.0% adp=11 rej=2
+[tier2_drop/adabn L8->S2 seed1] 5s n_src=931 n_tgt=848 coh=0.750 gr=0.68 trusted=False RMSE fr/un/gt=0.505/0.483/0.505 harm un/gt=7.7%/0.0% adp=0 rej=0
+[tier2_drop/adabn L8->S2 seed2] 6s n_src=916 n_tgt=848 coh=0.018 gr=0.64 trusted=True RMSE fr/un/gt=0.507/0.463/0.463 harm un/gt=0.0%/0.0% adp=13 rej=0
+[tier2_drop/adabn L8->S2 seed3] 8s n_src=869 n_tgt=848 coh=0.297 gr=0.65 trusted=True RMSE fr/un/gt=0.541/0.471/0.471 harm un/gt=0.0%/0.0% adp=13 rej=0
+[tier2_drop/adabn L8->S2 seed4] 10s n_src=924 n_tgt=848 coh=0.104 gr=0.63 trusted=True RMSE fr/un/gt=0.486/0.456/0.446 harm un/gt=0.0%/0.0% adp=12 rej=1
+[tier2_drop/adabn S2->L8 seed0] 10s n_src=898 n_tgt=848 coh=1.000 gr=0.54 trusted=False RMSE fr/un/gt=0.484/0.485/0.486 harm un/gt=38.5%/0.0% adp=0 rej=1
+[tier2_drop/adabn S2->L8 seed1] 11s n_src=931 n_tgt=848 coh=0.744 gr=0.58 trusted=False RMSE fr/un/gt=0.456/0.487/0.469 harm un/gt=53.8%/0.0% adp=0 rej=3
+[tier2_drop/adabn S2->L8 seed2] 12s n_src=916 n_tgt=848 coh=0.964 gr=0.54 trusted=False RMSE fr/un/gt=0.461/0.482/0.466 harm un/gt=38.5%/0.0% adp=0 rej=1
+[tier2_drop/adabn S2->L8 seed3] 9s n_src=869 n_tgt=848 coh=0.957 gr=0.56 trusted=False RMSE fr/un/gt=0.468/0.485/0.468 harm un/gt=38.5%/0.0% adp=0 rej=0
+[tier2_drop/adabn S2->L8 seed4] 8s n_src=924 n_tgt=848 coh=1.000 gr=0.56 trusted=False RMSE fr/un/gt=0.491/0.469/0.496 harm un/gt=15.4%/0.0% adp=0 rej=1
+[tier2_drop/adabn MN+WI->FL seed0] 10s n_src=1337 n_tgt=637 coh=1.000 gr=0.28 trusted=False RMSE fr/un/gt=0.485/0.496/0.485 harm un/gt=33.3%/0.0% adp=0 rej=0
+[tier2_drop/adabn MN+WI->FL seed1] 8s n_src=1358 n_tgt=637 coh=0.974 gr=0.21 trusted=False RMSE fr/un/gt=0.480/0.488/0.480 harm un/gt=22.2%/0.0% adp=0 rej=0
+[tier2_drop/adabn MN+WI->FL seed2] 6s n_src=1358 n_tgt=637 coh=1.000 gr=0.14 trusted=False RMSE fr/un/gt=0.492/0.491/0.492 harm un/gt=22.2%/0.0% adp=0 rej=0
+[tier2_drop/adabn MN+WI->FL seed3] 8s n_src=1414 n_tgt=637 coh=1.000 gr=0.15 trusted=False RMSE fr/un/gt=0.475/0.486/0.475 harm un/gt=33.3%/0.0% adp=0 rej=0
+[tier2_drop/adabn MN+WI->FL seed4] 16s n_src=1398 n_tgt=637 coh=0.960 gr=0.18 trusted=False RMSE fr/un/gt=0.468/0.471/0.468 harm un/gt=22.2%/0.0% adp=0 rej=0
+[tier2_drop/adabn FL->MN+WI seed0] 3s n_src=252 n_tgt=1423 coh=0.096 gr=0.26 trusted=False RMSE fr/un/gt=0.496/0.502/0.496 harm un/gt=19.0%/0.0% adp=0 rej=0
+[tier2_drop/adabn FL->MN+WI seed1] 3s n_src=275 n_tgt=1423 coh=1.000 gr=0.16 trusted=False RMSE fr/un/gt=0.481/0.475/0.481 harm un/gt=14.3%/0.0% adp=0 rej=0
+[tier2_drop/adabn FL->MN+WI seed2] 4s n_src=308 n_tgt=1423 coh=1.000 gr=0.21 trusted=False RMSE fr/un/gt=0.469/0.473/0.469 harm un/gt=33.3%/0.0% adp=0 rej=0
+[tier2_drop/adabn FL->MN+WI seed3] 6s n_src=292 n_tgt=1423 coh=0.611 gr=0.22 trusted=False RMSE fr/un/gt=0.480/0.495/0.480 harm un/gt=52.4%/0.0% adp=0 rej=0
+[tier2_drop/adabn FL->MN+WI seed4] 3s n_src=315 n_tgt=1423 coh=0.849 gr=0.31 trusted=False RMSE fr/un/gt=0.449/0.459/0.449 harm un/gt=38.1%/0.0% adp=0 rej=0
+
+saved step18_var_tier2_drop_runs.csv / _batches.csv
+
+runtime=2.56 min
+[b8a/adabn L8->S2 seed0] 8s n_src=898 n_tgt=848 coh=0.097 gr=0.56 trusted=True RMSE fr/un/gt=0.554/0.484/0.480 harm un/gt=0.0%/0.0% adp=11 rej=2
+[b8a/adabn L8->S2 seed1] 6s n_src=931 n_tgt=848 coh=0.756 gr=0.68 trusted=False RMSE fr/un/gt=0.506/0.481/0.506 harm un/gt=0.0%/0.0% adp=0 rej=0
+[b8a/adabn L8->S2 seed2] 7s n_src=916 n_tgt=848 coh=0.104 gr=0.63 trusted=True RMSE fr/un/gt=0.513/0.458/0.458 harm un/gt=0.0%/0.0% adp=13 rej=0
+[b8a/adabn L8->S2 seed3] 9s n_src=869 n_tgt=848 coh=0.272 gr=0.66 trusted=True RMSE fr/un/gt=0.544/0.469/0.469 harm un/gt=0.0%/0.0% adp=13 rej=0
+[b8a/adabn L8->S2 seed4] 11s n_src=924 n_tgt=848 coh=0.134 gr=0.64 trusted=True RMSE fr/un/gt=0.487/0.452/0.444 harm un/gt=0.0%/0.0% adp=12 rej=1
+[b8a/adabn S2->L8 seed0] 9s n_src=898 n_tgt=848 coh=0.673 gr=0.53 trusted=False RMSE fr/un/gt=0.471/0.469/0.475 harm un/gt=15.4%/0.0% adp=0 rej=2
+[b8a/adabn S2->L8 seed1] 11s n_src=931 n_tgt=848 coh=0.124 gr=0.56 trusted=True RMSE fr/un/gt=0.468/0.482/0.490 harm un/gt=53.8%/46.2% adp=11 rej=2
+[b8a/adabn S2->L8 seed2] 11s n_src=916 n_tgt=848 coh=0.586 gr=0.53 trusted=True RMSE fr/un/gt=0.481/0.473/0.480 harm un/gt=15.4%/15.4% adp=12 rej=1
+[b8a/adabn S2->L8 seed3] 12s n_src=869 n_tgt=848 coh=0.071 gr=0.55 trusted=True RMSE fr/un/gt=0.475/0.469/0.469 harm un/gt=23.1%/23.1% adp=13 rej=0
+[b8a/adabn S2->L8 seed4] 9s n_src=924 n_tgt=848 coh=0.696 gr=0.53 trusted=False RMSE fr/un/gt=0.475/0.467/0.482 harm un/gt=15.4%/0.0% adp=0 rej=1
+[b8a/adabn MN+WI->FL seed0] 11s n_src=1338 n_tgt=637 coh=1.000 gr=0.26 trusted=False RMSE fr/un/gt=0.487/0.491/0.487 harm un/gt=22.2%/0.0% adp=0 rej=0
+[b8a/adabn MN+WI->FL seed1] 10s n_src=1358 n_tgt=637 coh=0.974 gr=0.21 trusted=False RMSE fr/un/gt=0.480/0.488/0.480 harm un/gt=22.2%/0.0% adp=0 rej=0
+[b8a/adabn MN+WI->FL seed2] 8s n_src=1359 n_tgt=637 coh=1.000 gr=0.16 trusted=False RMSE fr/un/gt=0.486/0.493/0.486 harm un/gt=22.2%/0.0% adp=0 rej=0
+[b8a/adabn MN+WI->FL seed3] 9s n_src=1415 n_tgt=637 coh=1.000 gr=0.15 trusted=False RMSE fr/un/gt=0.473/0.481/0.473 harm un/gt=22.2%/0.0% adp=0 rej=0
+[b8a/adabn MN+WI->FL seed4] 17s n_src=1399 n_tgt=637 coh=0.960 gr=0.18 trusted=False RMSE fr/un/gt=0.468/0.471/0.468 harm un/gt=22.2%/0.0% adp=0 rej=0
+[b8a/adabn FL->MN+WI seed0] 6s n_src=281 n_tgt=1450 coh=0.738 gr=0.11 trusted=False RMSE fr/un/gt=0.494/0.481/0.494 harm un/gt=23.8%/0.0% adp=0 rej=0
+[b8a/adabn FL->MN+WI seed1] 3s n_src=271 n_tgt=1450 coh=0.308 gr=0.11 trusted=False RMSE fr/un/gt=0.471/0.475/0.471 harm un/gt=14.3%/0.0% adp=0 rej=0
+[b8a/adabn FL->MN+WI seed2] 3s n_src=314 n_tgt=1450 coh=0.310 gr=0.19 trusted=False RMSE fr/un/gt=0.471/0.477/0.471 harm un/gt=33.3%/0.0% adp=0 rej=0
+[b8a/adabn FL->MN+WI seed3] 5s n_src=285 n_tgt=1450 coh=0.415 gr=0.21 trusted=False RMSE fr/un/gt=0.471/0.462/0.471 harm un/gt=19.0%/0.0% adp=0 rej=0
+[b8a/adabn FL->MN+WI seed4] 4s n_src=291 n_tgt=1450 coh=0.503 gr=0.20 trusted=False RMSE fr/un/gt=0.476/0.470/0.476 harm un/gt=23.8%/0.0% adp=0 rej=0
+
+saved step18_var_b8a_runs.csv / _batches.csv
+
+runtime=2.76 min
+[calib_bs64/adabn L8->S2 seed0] 9s n_src=898 n_tgt=848 coh=0.489 gr=0.64 trusted=True RMSE fr/un/gt=0.552/0.488/0.488 harm un/gt=0.0%/0.0% adp=13 rej=0
+[calib_bs64/adabn L8->S2 seed1] 6s n_src=931 n_tgt=848 coh=0.729 gr=0.61 trusted=False RMSE fr/un/gt=0.499/0.480/0.492 harm un/gt=7.7%/0.0% adp=0 rej=1
+[calib_bs64/adabn L8->S2 seed2] 7s n_src=916 n_tgt=848 coh=0.121 gr=0.60 trusted=True RMSE fr/un/gt=0.515/0.471/0.471 harm un/gt=0.0%/0.0% adp=13 rej=0
+[calib_bs64/adabn L8->S2 seed3] 9s n_src=869 n_tgt=848 coh=0.365 gr=0.70 trusted=True RMSE fr/un/gt=0.521/0.457/0.457 harm un/gt=0.0%/0.0% adp=13 rej=0
+[calib_bs64/adabn L8->S2 seed4] 11s n_src=924 n_tgt=848 coh=0.147 gr=0.67 trusted=True RMSE fr/un/gt=0.494/0.465/0.465 harm un/gt=0.0%/0.0% adp=13 rej=0
+[calib_bs64/adabn S2->L8 seed0] 12s n_src=898 n_tgt=848 coh=1.000 gr=0.54 trusted=False RMSE fr/un/gt=0.485/0.495/0.487 harm un/gt=46.2%/0.0% adp=0 rej=1
+[calib_bs64/adabn S2->L8 seed1] 12s n_src=931 n_tgt=848 coh=0.676 gr=0.58 trusted=False RMSE fr/un/gt=0.455/0.482/0.468 harm un/gt=46.2%/0.0% adp=0 rej=3
+[calib_bs64/adabn S2->L8 seed2] 13s n_src=916 n_tgt=848 coh=0.982 gr=0.56 trusted=False RMSE fr/un/gt=0.470/0.491/0.476 harm un/gt=38.5%/0.0% adp=0 rej=1
+[calib_bs64/adabn S2->L8 seed3] 11s n_src=869 n_tgt=848 coh=0.961 gr=0.56 trusted=False RMSE fr/un/gt=0.453/0.473/0.453 harm un/gt=38.5%/0.0% adp=0 rej=0
+[calib_bs64/adabn S2->L8 seed4] 9s n_src=924 n_tgt=848 coh=1.000 gr=0.57 trusted=False RMSE fr/un/gt=0.489/0.474/0.495 harm un/gt=15.4%/0.0% adp=0 rej=1
+[calib_bs64/adabn MN+WI->FL seed0] 11s n_src=1338 n_tgt=637 coh=1.000 gr=0.25 trusted=False RMSE fr/un/gt=0.489/0.492/0.489 harm un/gt=22.2%/0.0% adp=0 rej=0
+[calib_bs64/adabn MN+WI->FL seed1] 9s n_src=1358 n_tgt=637 coh=1.000 gr=0.11 trusted=False RMSE fr/un/gt=0.472/0.481/0.472 harm un/gt=22.2%/0.0% adp=0 rej=0
+[calib_bs64/adabn MN+WI->FL seed2] 7s n_src=1359 n_tgt=637 coh=1.000 gr=0.14 trusted=False RMSE fr/un/gt=0.494/0.493/0.494 harm un/gt=11.1%/0.0% adp=0 rej=0
+[calib_bs64/adabn MN+WI->FL seed3] 9s n_src=1415 n_tgt=637 coh=1.000 gr=0.15 trusted=False RMSE fr/un/gt=0.493/0.494/0.493 harm un/gt=11.1%/0.0% adp=0 rej=0
+[calib_bs64/adabn MN+WI->FL seed4] 17s n_src=1399 n_tgt=637 coh=1.000 gr=0.25 trusted=False RMSE fr/un/gt=0.481/0.486/0.481 harm un/gt=22.2%/0.0% adp=0 rej=0
+[calib_bs64/adabn FL->MN+WI seed0] 5s n_src=281 n_tgt=1450 coh=0.762 gr=0.11 trusted=False RMSE fr/un/gt=0.489/0.477/0.489 harm un/gt=23.8%/0.0% adp=0 rej=0
+[calib_bs64/adabn FL->MN+WI seed1] 3s n_src=271 n_tgt=1450 coh=0.209 gr=0.11 trusted=False RMSE fr/un/gt=0.479/0.481/0.479 harm un/gt=14.3%/0.0% adp=0 rej=0
+[calib_bs64/adabn FL->MN+WI seed2] 3s n_src=314 n_tgt=1450 coh=0.639 gr=0.13 trusted=False RMSE fr/un/gt=0.462/0.467/0.462 harm un/gt=33.3%/0.0% adp=0 rej=0
+[calib_bs64/adabn FL->MN+WI seed3] 4s n_src=285 n_tgt=1450 coh=0.451 gr=0.17 trusted=False RMSE fr/un/gt=0.467/0.462/0.467 harm un/gt=23.8%/0.0% adp=0 rej=0
+[calib_bs64/adabn FL->MN+WI seed4] 4s n_src=291 n_tgt=1450 coh=0.531 gr=0.13 trusted=False RMSE fr/un/gt=0.483/0.475/0.483 harm un/gt=19.0%/0.0% adp=0 rej=0
+
+saved step18_var_calib_bs64_runs.csv / _batches.csv
+
+runtime=2.85 min

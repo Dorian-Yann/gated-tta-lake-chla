@@ -1,0 +1,2 @@
+variant,config,scenario,seed,n_src,n_tgt,n_buffer_drop,n_siteblock_drop,epochs,t_drift,t_reject,calib_bs,n_val_samples,coherence,seg_gain_ratio,trusted,rmse_frozen,rmse_uncond,rmse_gated,reject_rate_gated_clean,harm_rate_uncond,harm_rate_gated,n_adapt,n_reject,n_accept,n_accept_untrusted
+baseline,adabn,L8->S2,0,898,848,473,0,81,0.2133203383551463,1.4082246324418368,35,142,0.14527455463662675,0.5699446581591633,True,0.5490104130116639,0.4851170628920932,0.4799644088683666,0.15384615384615385,0.0,0.0,11,2,0,0

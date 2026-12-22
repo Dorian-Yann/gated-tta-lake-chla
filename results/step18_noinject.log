@@ -1,0 +1,24 @@
+[noinject/adabn L8->S2 seed0] 9s n_src=898 n_tgt=848 coh=0.156 gr=0.59 trusted=True RMSE fr/un/gt=0.548/0.487/0.482 harm un/gt=0.0%/0.0% adp=12 rej=2
+[noinject/adabn L8->S2 seed1] 6s n_src=931 n_tgt=848 coh=0.789 gr=0.69 trusted=False RMSE fr/un/gt=0.499/0.479/0.499 harm un/gt=7.1%/0.0% adp=0 rej=0
+[noinject/adabn L8->S2 seed2] 7s n_src=916 n_tgt=848 coh=0.025 gr=0.62 trusted=True RMSE fr/un/gt=0.507/0.463/0.463 harm un/gt=0.0%/0.0% adp=14 rej=0
+[noinject/adabn L8->S2 seed3] 9s n_src=869 n_tgt=848 coh=0.440 gr=0.67 trusted=True RMSE fr/un/gt=0.534/0.468/0.468 harm un/gt=0.0%/0.0% adp=14 rej=0
+[noinject/adabn L8->S2 seed4] 11s n_src=924 n_tgt=848 coh=0.168 gr=0.67 trusted=True RMSE fr/un/gt=0.489/0.461/0.452 harm un/gt=0.0%/0.0% adp=13 rej=1
+[noinject/adabn S2->L8 seed0] 12s n_src=898 n_tgt=848 coh=1.000 gr=0.54 trusted=False RMSE fr/un/gt=0.482/0.492/0.484 harm un/gt=42.9%/0.0% adp=0 rej=1
+[noinject/adabn S2->L8 seed1] 12s n_src=931 n_tgt=848 coh=0.791 gr=0.58 trusted=False RMSE fr/un/gt=0.454/0.483/0.465 harm un/gt=50.0%/0.0% adp=0 rej=3
+[noinject/adabn S2->L8 seed2] 13s n_src=916 n_tgt=848 coh=0.947 gr=0.54 trusted=False RMSE fr/un/gt=0.464/0.483/0.469 harm un/gt=35.7%/0.0% adp=0 rej=1
+[noinject/adabn S2->L8 seed3] 11s n_src=869 n_tgt=848 coh=0.964 gr=0.56 trusted=False RMSE fr/un/gt=0.465/0.482/0.465 harm un/gt=35.7%/0.0% adp=0 rej=0
+[noinject/adabn S2->L8 seed4] 8s n_src=924 n_tgt=848 coh=1.000 gr=0.57 trusted=False RMSE fr/un/gt=0.492/0.471/0.497 harm un/gt=14.3%/0.0% adp=0 rej=1
+[noinject/adabn MN+WI->FL seed0] 11s n_src=1338 n_tgt=637 coh=1.000 gr=0.20 trusted=False RMSE fr/un/gt=0.489/0.492/0.489 harm un/gt=20.0%/0.0% adp=0 rej=0
+[noinject/adabn MN+WI->FL seed1] 10s n_src=1358 n_tgt=637 coh=1.000 gr=0.15 trusted=False RMSE fr/un/gt=0.482/0.489/0.482 harm un/gt=20.0%/0.0% adp=0 rej=0
+[noinject/adabn MN+WI->FL seed2] 8s n_src=1359 n_tgt=637 coh=1.000 gr=0.18 trusted=False RMSE fr/un/gt=0.484/0.490/0.484 harm un/gt=20.0%/0.0% adp=0 rej=0
+[noinject/adabn MN+WI->FL seed3] 9s n_src=1415 n_tgt=637 coh=1.000 gr=0.17 trusted=False RMSE fr/un/gt=0.483/0.489/0.483 harm un/gt=20.0%/0.0% adp=0 rej=0
+[noinject/adabn MN+WI->FL seed4] 17s n_src=1399 n_tgt=637 coh=0.968 gr=0.22 trusted=False RMSE fr/un/gt=0.475/0.478/0.475 harm un/gt=20.0%/0.0% adp=0 rej=0
+[noinject/adabn FL->MN+WI seed0] 5s n_src=281 n_tgt=1450 coh=0.786 gr=0.11 trusted=False RMSE fr/un/gt=0.486/0.475/0.486 harm un/gt=26.1%/0.0% adp=0 rej=0
+[noinject/adabn FL->MN+WI seed1] 3s n_src=271 n_tgt=1450 coh=0.571 gr=0.11 trusted=False RMSE fr/un/gt=0.474/0.479/0.474 harm un/gt=17.4%/0.0% adp=0 rej=0
+[noinject/adabn FL->MN+WI seed2] 3s n_src=314 n_tgt=1450 coh=0.574 gr=0.15 trusted=False RMSE fr/un/gt=0.465/0.469/0.465 harm un/gt=30.4%/0.0% adp=0 rej=0
+[noinject/adabn FL->MN+WI seed3] 5s n_src=285 n_tgt=1450 coh=0.606 gr=0.19 trusted=False RMSE fr/un/gt=0.467/0.463/0.467 harm un/gt=26.1%/0.0% adp=0 rej=0
+[noinject/adabn FL->MN+WI seed4] 4s n_src=291 n_tgt=1450 coh=0.522 gr=0.17 trusted=False RMSE fr/un/gt=0.482/0.476/0.482 harm un/gt=21.7%/0.0% adp=0 rej=0
+
+saved step18_var_noinject_runs.csv / _batches.csv / _samples.csv
+
+runtime=2.87 min

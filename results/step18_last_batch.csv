@@ -1,0 +1,3 @@
+scope,n_batches,harm_rate_uncond,n_covered,harm_gated
+all_clean,280,0.21071428571428572,271,0
+no_last_batch,262,0.21374045801526717,254,0

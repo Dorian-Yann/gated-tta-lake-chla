@@ -1,0 +1,5 @@
+scenario,n_target,n_batches,date_monotonic,median_date_span_days,max_date_span_days,median_unique_dates_per_batch,median_unique_scenes_per_batch
+L8->S2,848,14,False,121.5,456.0,20.0,18.5
+S2->L8,848,14,False,121.5,456.0,20.0,18.5
+MN+WI->FL,637,10,False,136.0,525.0,17.5,13.5
+FL->MN+WI,1450,23,False,78.0,542.0,18.0,15.0
