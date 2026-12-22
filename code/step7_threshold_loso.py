@@ -42,23 +42,26 @@ def feasible(dev, taus, kaps):
     return no_harm_trusted & any_ben_trusted, trusted
 
 
+def cell_margin(dev, t, k):
+    """单点的最小符号化裕度（与 max_margin_point 同一公式）。"""
+    c_all, g_all = dev["coherence"].to_numpy(), dev["seg_gain_ratio"].to_numpy()
+    harm = dev["harmful"].to_numpy()
+    dc = np.where(harm, c_all - t, t - c_all)      # 产害段希望 c>=t，获益段希望 c<t
+    dg = np.where(harm, k - g_all, g_all - k)      # 产害段希望 gr<k（被 kappa 拦）或 c 拦
+    # 合取判决：段被判对 = min(两个信号中至少一个判对)；用 max 表达“或”
+    m = np.minimum(np.maximum(dc, dg), 1.0)
+    # 进一步：对零害段要求两信号都过（合取信任），故零害段取 min(dc, dg)
+    return float(np.where(harm, np.maximum(dc, dg), np.minimum(dc, dg)).min())
+
+
 def max_margin_point(dev, feas_mask, taus, kaps):
     """可行域内取最大最小裕度点（c、gr 各自归一化到 [0,1] 后取两信号最小值）。"""
     idx = np.argwhere(feas_mask)
     best, best_m = None, -np.inf
-    c_all, g_all = dev["coherence"].to_numpy(), dev["seg_gain_ratio"].to_numpy()
-    harm = dev["harmful"].to_numpy()
     for ti, ki in idx:
-        t, k = taus[ti], kaps[ki]
-        # 对每段：到判决边界的符号化距离（正=判决正确侧）
-        dc = np.where(harm, c_all - t, t - c_all)      # 产害段希望 c≥t，获益段希望 c<t
-        dg = np.where(harm, k - g_all, g_all - k)      # 产害段希望 gr<k（被 κ 拦）或 c 拦
-        # 合取判决：段被判对 ⇔ min(两个信号中至少一个判对)；用 max 表达“或”
-        m = np.minimum(np.maximum(dc, dg), 1.0)
-        # 进一步：对零害段要求两信号都过（合取信任），故零害段取 min(dc, dg)
-        m = np.where(harm, np.maximum(dc, dg), np.minimum(dc, dg)).min()
+        m = cell_margin(dev, taus[ti], kaps[ki])
         if m > best_m:
-            best_m, best = m, (t, k)
+            best_m, best = m, (taus[ti], kaps[ki])
     return best, best_m
 
 
@@ -90,12 +93,14 @@ def main():
 
         for t_use, k_use, tag in [(t_star, k_star, "derived"), ADOPTED + ("adopted",)]:
             tr = (ho["coherence"] < t_use) & (ho["seg_gain_ratio"] >= k_use)
+            # margin 列为该点自身的最小符号化裕度（derived=最大裕度点，adopted=采用点自身）
+            own_margin = cell_margin(dev, t_use, k_use)
             rows.append({
                 "heldout_seed": s, "point": tag, "tau_c": t_use, "kappa": k_use,
                 "dev_n": len(dev), "dev_feasible_cells": n_feas,
                 "dev_tau_range": f"[{t_range[0]:.3f},{t_range[1]:.3f}]",
                 "dev_kappa_range": f"[{k_range[0]:.3f},{k_range[1]:.3f}]",
-                "adopted_in_feasible": adopted_feas, "margin": margin,
+                "adopted_in_feasible": adopted_feas, "margin": own_margin,
                 "ho_trusted_segments": int(tr.sum()),
                 "ho_trusted_harmful": int((tr & ho["harmful"]).sum()),
                 "ho_trusted_beneficial": int((tr & ho["beneficial"]).sum()),

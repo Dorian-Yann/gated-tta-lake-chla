@@ -412,8 +412,8 @@ plt.close(fig)
 # =====================================================================
 loso = pd.read_csv(RES / "step7_threshold_loso.csv")
 exe = pd.read_csv(RES / "step8_executor_runs.csv")
-synth = pd.read_csv(RES / "step9_synth_drift_v2.csv")      # 4 受信种子 × 14 批 × 9 条件
-mpairs = pd.read_csv(RES / "step9_matched_pairs_v2.csv")   # 16 对等幅度配对
+inj_c = pd.read_csv(RES / "step18_injection_conditions.csv")       # 重算口径：批级 + 漂移窗口
+inj_p = pd.read_csv(RES / "step18_injection_pairs_step4def.csv")   # 16 对等幅度配对（重算口径）
 
 fig, axes = plt.subplots(1, 3, figsize=(TEXTWIDTH_IN, 2.8))
 
@@ -466,34 +466,30 @@ handles_op = [Line2D([], [], marker="o", ls="", c="0.35", label="CORAL executor"
 panel_letter(ax, "b")
 style_ax(ax)
 
-# (c) 合成漂移：连贯度 vs 漂移幅度（按条件聚合 4 种子 56 批）
+# (c) 合成漂移：重算口径（批级指数 + 漂移窗口，step18 表）
 ax = axes[2]
-def _agg(d):
-    return pd.Series({"mean_fd": d["fd"].mean(),
-                      "coherence": abs(d["shift_mean"].mean()) / (d["shift_absmean"].mean() + 1e-12)})
-csum = synth.groupby(["cond_type", "level"]).apply(_agg, include_groups=False).reset_index()
 for ct, mk, c_, lab in [("gain", "o", ANQI[0], "gain drift (calibration)"),
                         ("noise", "^", ORANGE, "noise drift (sample-specific)")]:
-    d = csum[csum["cond_type"] == ct]
-    ax.scatter(d["mean_fd"], d["coherence"], marker=mk, s=42, c=c_,
+    d = inj_c[inj_c["cond_type"] == ct]
+    ax.scatter(d["mean_fd"], d["coh_step4_window"], marker=mk, s=42, c=c_,
                edgecolors="k", linewidths=0.5, label=lab, zorder=3)
-d0 = csum[csum["cond_type"] == "none"]
-ax.scatter(d0["mean_fd"], d0["coherence"], marker="D", s=38, c="0.4",
+d0 = inj_c[inj_c["cond_type"] == "none"]
+ax.scatter(d0["mean_fd"], d0["coh_step4_window"], marker="D", s=38, c="0.4",
            edgecolors="k", linewidths=0.5, label="no injection", zorder=3)
-# 16 对等幅度配对连接线（v2：逐种子 fd 匹配 gain vs noise）
-for _, p in mpairs.iterrows():
-    ax.plot([p["fd_gain"], p["fd_noise"]], [p["coh_gain"], p["coh_noise"]],
+# 16 对等幅度配对连接线（重算口径：批级指数 + 漂移窗口）
+for _, p in inj_p.iterrows():
+    ax.plot([p["fd_gain"], p["fd_noise"]], [p["coh_gain_win"], p["coh_noise_win"]],
             ls="--", lw=0.7, color="0.65", zorder=2)
 ax.axhline(0.65, color="0.6", ls="--", lw=0.8)
-ax.text(0.845, 0.665, "τ_c = 0.65", fontsize=6, color="0.35", ha="left", va="bottom")
-ax.text(1.32, 0.02, "noise > gain in 11/16\nmatched pairs (median 1.2x)",
-        fontsize=5.5, color="0.25", ha="right", va="bottom", linespacing=1.8)
+ax.text(1.33, 0.695, "τ_c = 0.65", fontsize=6, color="0.35", ha="right", va="bottom")
+ax.text(1.06, 0.14, "noise > gain in 11/16 pairs\n(median 1.06); all batches 13/16 (1.11)",
+        fontsize=5.5, color="0.25", ha="left", va="center", linespacing=1.8)
 ax.set_xlim(0.82, 1.34)
-ax.set_ylim(-0.02, 0.72)
+ax.set_ylim(-0.02, 0.90)
 ax.set_xlabel("Mean drift magnitude s_FD")
-ax.set_ylabel("Coherence (56 batches)")
+ax.set_ylabel("Coherence (batch-level, drift window)")
 ax.set_title("Synthetic drift injection\n(L8$\\to$S2, seeds 0--3)")
-ax.legend(fontsize=5.5, loc="upper right", bbox_to_anchor=(1.0, 0.88))
+ax.legend(fontsize=5.5, loc="upper right", bbox_to_anchor=(1.0, 0.97))
 panel_letter(ax, "c")
 style_ax(ax)
 
