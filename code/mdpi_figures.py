@@ -452,9 +452,9 @@ ax.scatter([0.104434], [0.038114], s=260, facecolors="none",
 ax.plot([0, 1.05], [0, 1.05], ls=":", lw=0.8, color="0.5")
 ax.axvline(0.65, color="0.6", ls="--", lw=0.8)
 ax.axhline(0.65, color="0.6", ls="--", lw=0.8)
-# 左上区 x<0.35,y>0.82 经 step8_executor_runs.csv 验证为空区
-ax.text(0.03, 0.97, "red circle: CORAL adapts\nharmfully (15.4%) yet\nincoherently (trusted)",
-        transform=ax.transAxes, fontsize=5.5, color=RED, ha="left", va="top",
+# 左上区经穷举验证（避散点/对角线/红圈/τ线）：文本块占轴坐标 y 0.78-1.00
+ax.text(0.03, 0.78, "red circle: CORAL adapts\nharmfully (15.4%) yet\nincoherently (trusted)",
+        transform=ax.transAxes, fontsize=5.5, color=RED, ha="left", va="bottom",
         linespacing=1.5)
 ax.set_xlim(-0.03, 1.06)
 ax.set_ylim(-0.03, 1.06)
@@ -468,8 +468,9 @@ style_ax(ax)
 
 # (c) 合成漂移：重算口径（批级指数 + 漂移窗口，step18 表）
 ax = axes[2]
-for ct, mk, c_, lab in [("gain", "o", ANQI[0], "gain drift (calibration)"),
-                        ("noise", "^", ORANGE, "noise drift (sample-specific)")]:
+# 短图例文本：框宽缩至 ~55%，贴右后左缘越过 x~1.05 空白区（全称见正文与图注）
+for ct, mk, c_, lab in [("gain", "o", ANQI[0], "gain drift"),
+                        ("noise", "^", ORANGE, "noise drift")]:
     d = inj_c[inj_c["cond_type"] == ct]
     ax.scatter(d["mean_fd"], d["coh_step4_window"], marker=mk, s=42, c=c_,
                edgecolors="k", linewidths=0.5, label=lab, zorder=3)
@@ -481,15 +482,16 @@ for _, p in inj_p.iterrows():
     ax.plot([p["fd_gain"], p["fd_noise"]], [p["coh_gain_win"], p["coh_noise_win"]],
             ls="--", lw=0.7, color="0.65", zorder=2)
 ax.axhline(0.65, color="0.6", ls="--", lw=0.8)
-ax.text(1.33, 0.695, "τ_c = 0.65", fontsize=6, color="0.35", ha="right", va="bottom")
-ax.text(1.06, 0.14, "noise > gain in 11/16 pairs\n(median 1.06); all batches 13/16 (1.11)",
-        fontsize=5.5, color="0.25", ha="left", va="center", linespacing=1.8)
+ax.text(1.335, 0.66, "τ_c = 0.65", fontsize=6, color="0.35", ha="right", va="bottom")
+# 配对统计注记入图注（图内空间不足：5.5pt 下文本宽近轴宽，任何位置都与数据碰撞）
 ax.set_xlim(0.82, 1.34)
-ax.set_ylim(-0.02, 0.90)
+# 数据点最高 0.867（grid 验证：y>0.87 全空），上限扩到 1.02 为图例腾出顶部空带
+ax.set_ylim(-0.02, 1.02)
 ax.set_xlabel("Mean drift magnitude s_FD")
 ax.set_ylabel("Coherence (batch-level, drift window)")
 ax.set_title("Synthetic drift injection\n(L8$\\to$S2, seeds 0--3)")
-ax.legend(fontsize=5.5, loc="upper right", bbox_to_anchor=(1.0, 0.97))
+# 右上 x>1.0 且 y>0.80 无数据点（grid 验证），图例置此避让左上角点簇
+ax.legend(fontsize=5.5, loc="upper right", bbox_to_anchor=(1.0, 1.0))
 panel_letter(ax, "c")
 style_ax(ax)
 
