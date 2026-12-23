@@ -158,14 +158,15 @@ def main():
             cache, deltas, grs = {}, [], []
             for bi, idx in enumerate(bidx):
                 Xb = Xt[idx]
+                fam = ""
                 if corrupt_flag[bi]:
-                    Xb = corrupt_bands(bands_t[idx], rng)
+                    Xb, fam = corrupt_bands(bands_t[idx], rng, return_family=True)
                 p_fr = s2.predict_log10(model, Xb, scaler)
                 p_ad = adabn_batch(model, Xb, scaler)
                 fd0 = batch_fd(model, scaler, Xb, z_src)
                 gr_b = (fd0 - batch_fd(model, scaler,
                                        gain_correct(bands_t[idx], med_s), z_src)) / max(fd0, 1e-6)
-                cache[bi] = (p_fr, p_ad, fd0, gr_b)
+                cache[bi] = (p_fr, p_ad, fd0, gr_b, fam)
                 if cal["t_drift"] < fd0 <= cal["t_reject"]:
                     deltas.append(float(np.mean(p_ad - p_fr)))
                     grs.append(gr_b)
@@ -179,7 +180,7 @@ def main():
 
             for bi, idx in enumerate(bidx):
                 Xb, yb = Xt[idx], yt[idx]
-                p_fr, p_ad, fd0, gr_b = cache[bi]
+                p_fr, p_ad, fd0, gr_b, fam = cache[bi]
                 viol_ad = viol_score(p_ad)
                 screen_rej = fd0 > cal["t_reject"]
                 if fd0 > cal["t_reject"]:
@@ -191,7 +192,8 @@ def main():
                 else:
                     dec, p_g = "accept_untrusted", p_fr
                 row = {"scenario": sc, "seed": seed, "batch": bi, "n": len(idx),
-                       "corrupt": bool(corrupt_flag[bi]), "fd": fd0, "gain_ratio": gr_b,
+                       "corrupt": bool(corrupt_flag[bi]), "corrupt_family": fam,
+                       "fd": fd0, "gain_ratio": gr_b,
                        "decision": dec, "screen_rejected": bool(screen_rej),
                        "rmse_frozen": rmse(yb, p_fr), "rmse_uncond": rmse(yb, p_ad),
                        "rmse_screen": np.nan if screen_rej else rmse(yb, p_fr)}
