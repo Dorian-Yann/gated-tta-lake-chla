@@ -1,0 +1,31 @@
+{
+  "scope": "country/lake assignment and deduplication only; no model outcomes",
+  "variant": "landsat_all_methods_qc",
+  "input_rows": 14688,
+  "input_site_ids": 7047,
+  "input_coordinate_qualified_sites": 7047,
+  "site_ids_with_multiple_coordinates": 0,
+  "country_unassigned": 0,
+  "lake_unassigned": 12915,
+  "us_rows": 14619,
+  "dedup_rows_all_countries_and_lakes": 12286,
+  "non_us_named_lake_rows": 12,
+  "non_us_named_lakes": 4,
+  "non_us_sites": 11,
+  "duplicate_rows_collapsed_or_dropped": 2402,
+  "lakes_with_at_least_64_samples": 0,
+  "lakes_with_at_least_320_samples": 0,
+  "sources": {
+    "GLORIA": 7,
+    "Caravan-Qual": 5
+  },
+  "sensor_counts": {
+    "L8": 9,
+    "L9": 3
+  },
+  "country_counts": {
+    "New Zealand": 7,
+    "Uruguay": 5
+  },
+  "note": "Only points inside Natural Earth 10m lake polygons count as named whole-lake evidence"
+}

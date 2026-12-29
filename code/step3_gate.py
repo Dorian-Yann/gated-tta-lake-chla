@@ -106,9 +106,8 @@ def rmse(y, p):
     return float(np.sqrt(np.mean((y - p) ** 2)))
 
 
-def corrupt_bands(B, rng, return_family=False):
-    """严重污染：75% 极端定标增益+噪声；25% 波段置换+增益。
-    return_family=True 时同时返回族标签（'perm_gain' / 'extreme_gain'）。"""
+def corrupt_bands_raw(B, rng):
+    """返回污染后的原始四波段与族标签，供增益校正和特征重建共用。"""
     if rng.random() < 0.25:
         fam = "perm_gain"
         perm = rng.permutation(B.shape[1])
@@ -116,6 +115,13 @@ def corrupt_bands(B, rng, return_family=False):
     else:
         fam = "extreme_gain"
         B = B * rng.uniform(3.0, 5.0, B.shape) + rng.normal(0, 0.02, B.shape)
+    return B, fam
+
+
+def corrupt_bands(B, rng, return_family=False):
+    """严重污染：75% 极端定标增益+噪声；25% 波段置换+增益。
+    return_family=True 时同时返回族标签（'perm_gain' / 'extreme_gain'）。"""
+    B, fam = corrupt_bands_raw(B, rng)
     out = s2.feats(B[:, 0], B[:, 1], B[:, 2], B[:, 3])
     return (out, fam) if return_family else out
 

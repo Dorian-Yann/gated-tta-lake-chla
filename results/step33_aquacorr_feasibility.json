@@ -1,0 +1,47 @@
+{
+  "status": "primary_aquacorr_validation_not_executable_under_preregistered_protocol",
+  "date_utc": "2026-12-28",
+  "official_record": {
+    "doi": "10.5281/zenodo.21927415",
+    "concept_doi": "10.5281/zenodo.21927414",
+    "file": "aquacorr_matchups.parquet",
+    "bytes": 377032221,
+    "md5": "a3a7d63e46b67ac1e43265ca738422e6",
+    "rows": 1984387,
+    "row_groups": 16,
+    "columns": 207
+  },
+  "official_reconciliation": {
+    "passed_qc": 935740,
+    "coord_centroid": 98165,
+    "unique_sites": 202029,
+    "chla_nonnull": 616327,
+    "chla_recommended": 147929,
+    "chla_extraction_or_lab": 137815,
+    "all_match_official_metadata": true
+  },
+  "band_boundary": "AquaCorr S2 near infrared is B8A (865/864 nm), not the manuscript's B08; only the pre-existing B8A variant can be evaluated without new imagery",
+  "coverage_tracks": {
+    "strict_post2023_extraction_recommended": {"rows": 76, "sites": 56, "non_us_rows": 0},
+    "strict_all_years_extraction_recommended": {"rows": 1337, "sites": 553, "us_rows": 1337, "non_us_rows": 0},
+    "recommended_all_methods": {"rows": 2814, "sites": 790, "us_rows": 2814, "non_us_rows": 0},
+    "all_methods_qc_before_dedup": {"rows": 24253, "coordinate_qualified_sites": 8101, "us_rows": 24143, "non_us_rows": 110},
+    "all_methods_non_us_named_lakes_after_dedup": {"rows": 53, "lakes": 5, "countries": {"Uruguay": 44, "New Zealand": 9}, "chla_method_class_unknown": 53, "recommended_flag_zero": 53},
+    "gloria_duplicates_confirmed_by_id_coordinate_date": 9,
+    "independent_non_us_after_gloria_dedup": {"rows": 44, "lakes": 2, "country": "Uruguay", "chla_method_class": "unknown", "recommended": 0}
+  },
+  "deployment_feasibility": {
+    "lakes_with_at_least_64_samples": 0,
+    "lakes_with_at_least_320_samples": 0,
+    "minimum_batch_size": 64,
+    "minimum_batches_per_segment": 5,
+    "gate_evaluation_possible": false,
+    "reason": "No independent non-US waterbody meets even one 64-sample batch after QC and duplicate removal; no waterbody approaches the required five-batch segment"
+  },
+  "decision": {
+    "primary_full_validation": "not executable",
+    "allowed_exploratory_option": "method-unknown, small-data Uruguay sensitivity pilot only; cannot be called primary AquaCorr validation or external gate validation",
+    "not_allowed": "Dropping QC or counting duplicate GLORIA rows to manufacture non-US evidence"
+  },
+  "model_outcomes_computed": false
+}

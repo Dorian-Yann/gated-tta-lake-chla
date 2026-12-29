@@ -1,0 +1,1 @@
+site_uid,site_id,source,quality_tier,lat,lon,date_insitu,date_satellite,sensor,country,is_us,lake_id,lake_name,chla_value,chla_srcflag,scene_id,matchup_id,n_collapsed,B02,B03,B04,B08,SWIR1,chla_method_class,chla_recommended,sensor_rank,n_sensor_options

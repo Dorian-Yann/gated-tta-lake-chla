@@ -1,0 +1,50 @@
+{
+  "protocol_id": "r10_china18_real_sentinel2_v1",
+  "date_utc": "2026-12-28",
+  "status": "fixed_before_model_outcome_analysis",
+  "scope": "Independent real Sentinel-2 L2A matchup pilot using the existing China-18-lake in-situ chlorophyll-a archive; this is not AquaCorr primary validation.",
+  "data_roles": {
+    "source_training": "Existing US archive only; no China-18 outcome may be used to train the source carrier.",
+    "external_calibration": "Whole-waterbody calibration partition only, when supported by sample size.",
+    "external_evaluation": "Disjoint whole-waterbody evaluation partition; no threshold selection after outcome inspection.",
+    "model_derived_chlorophyll_products": "Forbidden as independent ground truth."
+  },
+  "scene_search": {
+    "collection": "sentinel-2-l2a",
+    "catalog": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+    "temporal_match": "same calendar day as the in-situ record",
+    "spatial_match": "STAC geometry must contain the in-situ coordinate",
+    "multiple_candidate_rule": "lowest scene-level eo:cloud_cover, then lexical item id; fixed before reflectance or chlorophyll outcome inspection",
+    "assets": ["B02", "B03", "B04", "B08", "SCL"],
+    "in_situ_timestamp_rule": "for source timestamps with seconds >= 60, normalize as elapsed seconds from midnight and retain a per-record overflow flag; never discard or silently rewrite the source file"
+  },
+  "window_extraction": {
+    "reader": "Planetary Computer Data API item/bbox NumPy output",
+    "target_grid": "5 by 5 cells at 10 m, centered on the in-situ coordinate in the source item CRS",
+    "geographic_bounds": "iteratively inverse-transformed so Data API output bounds equal the target 50 m square",
+    "resampling": "nearest",
+    "reflectance_aggregation": "arithmetic mean of eligible digital numbers, followed by radiometric conversion",
+    "radiometric_conversion": "reflectance = (DN + BOA_ADD_OFFSET) / 10000; BOA_ADD_OFFSET is zero before processing baseline 04.00 and -1000 thereafter unless scene metadata states otherwise",
+    "negative_reflectance": "retain down to -0.05 for physical sanity; feature construction follows the source model's fixed 0.0001 lower clip"
+  },
+  "quality_control": {
+    "common": "finite values, all four bands available, physical reflectance range -0.05 to 1.5, and no missing extraction mask in the eligible window",
+    "primary": "all 25 SCL cells equal 6 (water) and all 25 extraction-mask cells equal 255; average all 25 cells",
+    "sensitivity": "center SCL equals 6, at least 80 percent water cells, no SCL class 0, 1, 3, 8, 9, 10 or 11, and at least 80 percent valid extraction-mask cells; average eligible water cells only",
+    "scene_cloud_cover": "recorded but not used as an exclusion after item selection; local SCL controls sample QC"
+  },
+  "analysis": {
+    "independent_unit": "whole_waterbody",
+    "split": "whole-lake deterministic hash is reserved for any calibration-dependent gate evaluation; it is not used for the label-free zero-transfer pilot or the separately labelled within-lake calibration pilot; row random splits forbidden",
+    "primary_comparison": "frozen versus unconditional AdaBN under L8-to-S2 source training, five fixed seeds",
+    "label_baselines": "within-waterbody chronological 0 to 3 label bias correction and same-label-budget target models",
+    "gate_evaluation": "only if sufficient chronological 64-sample batches and at least five batches per independent segment survive QC; otherwise explicitly restricted to zero-transfer and local-label pilots",
+    "metrics": ["pooled and macro-waterbody RMSE in log10 chlorophyll-a", "paired delta RMSE", "harm threshold 0.02 log10", "whole-waterbody clustered uncertainty intervals"],
+    "multiple_comparisons": "report primary and sensitivity QC tracks and all lakes without selecting favorable subsets"
+  },
+  "decision_rules": {
+    "pilot_only": "fewer than three independent evaluation segments or insufficient beneficial and harmful adaptation cases",
+    "stop": "no improvement over frozen or simple label-free baselines, new harmful trusted cases, or inadequate independent sample support",
+    "claim_boundary": "a China-18 real-matchup pilot cannot be described as global, cross-continental, or AquaCorr validation"
+  }
+}

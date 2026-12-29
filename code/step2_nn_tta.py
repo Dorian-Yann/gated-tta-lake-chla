@@ -72,6 +72,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "data"
 OUT = ROOT / "results"
 OUT.mkdir(exist_ok=True)
+OUT_PREFIX = os.environ.get("STEP2_OUT_PREFIX", "")
+WILCOXON_ALT = os.environ.get("STEP2_WILCOXON_ALT", "two-sided")
+
+def out_file(name):
+    return OUT / f"{OUT_PREFIX}{name}"
 
 EPS = 1e-4
 SEEDS = [0, 1, 2, 3, 4]
@@ -206,17 +211,19 @@ def set_seed(seed):
     torch.cuda.manual_seed_all(seed)
 
 
-def train_source(Xs, ys, sites, seed, bands_s, forced_val_sites=None):
+def train_source(Xs, ys, sites, seed, bands_s, forced_val_sites=None,
+                 augment_mode="sample_independent"):
     """源域训练：按湖 90/10 划分早停验证集；特征/标签标准化（仅用训练部分拟合）。
     forced_val_sites：可选，强制指定验证湖集合（泄漏受控协议的空间缓冲划分用，
     调用方负责保证训练湖与验证湖满足缓冲隔离并在训练前自行剔除缓冲带湖）。
     预处理器含源域 0.1%/99.9% 分位截断：部署合法（只依赖源域统计），
     抑制比值类特征在近零分母下的重尾（实证：L8 ratio_gr 标准差 21.4 vs S2 3.5，
     极端尾部使参数化模型线性外推出 min=-31.7(log10) 的病态预测）。
-    训练期增广（源域内、无目标信息）：波段乘性增益 LogNormal(0,0.25) +
-    加性偏移 N(0,0.001) 的"定标抖动"域随机化，逐批即时重算 14 维特征，
-    使载体对 OLI/MSI 级别的传感器系统差（实测波段均值差约 2 倍）不变；
-    验证集不增广（诚实早停）。"""
+    训练期增广（源域内、无目标信息）：90% 训练批启用定标抖动，增益服从
+    LogNormal(0,0.25)，加性偏移服从 N(0,0.001)，并逐批即时重算 14 维特征。
+    augment_mode="sample_independent" 时，批内每样本每波段独立扰动；
+    "batch_shared" 时，批内所有样本共享一组四波段增益与偏移；
+    "none" 时不增广。验证集不增广（诚实早停）。"""
     set_seed(seed)
     if forced_val_sites is not None:
         val_sites = set(forced_val_sites)
@@ -254,10 +261,17 @@ def train_source(Xs, ys, sites, seed, bands_s, forced_val_sites=None):
         for i in range(0, n, 128):
             idx = perm[i:i + 128]
             bb, yb = Btr_d[idx], ytr_d[idx]
-            # 定标抖动增广（90% 批次）：波段增益/偏移后重算特征 + 截断 + 标准化
-            if torch.rand(()) < 0.9:
-                gains = torch.exp(torch.randn(bb.shape, device=DEVICE) * 0.25)
-                bb = bb * gains + torch.randn(bb.shape, device=DEVICE) * 0.001
+            # 定标抖动增广（90% 批次）：按预设粒度扰动后重算特征 + 截断 + 标准化
+            if augment_mode != "none" and torch.rand(()) < 0.9:
+                if augment_mode == "sample_independent":
+                    gains = torch.exp(torch.randn(bb.shape, device=DEVICE) * 0.25)
+                    offsets = torch.randn(bb.shape, device=DEVICE) * 0.001
+                elif augment_mode == "batch_shared":
+                    gains = torch.exp(torch.randn((1, bb.shape[1]), device=DEVICE) * 0.25)
+                    offsets = torch.randn((1, bb.shape[1]), device=DEVICE) * 0.001
+                else:
+                    raise ValueError(f"unknown augment_mode: {augment_mode}")
+                bb = bb * gains + offsets
             xb = (torch.clamp(feats_torch(bb[:, 0], bb[:, 1], bb[:, 2], bb[:, 3]),
                               lo_t, hi_t) - mu_t) / sd_t
             z, (pi, mu, ls), xr = model(xb)
@@ -588,7 +602,7 @@ def main():
             for meth, pred_a in method_preds.items():
                 met_a = metrics_log(yt, pred_a)
                 ea = np.abs(pred_a - yt)
-                wp = float(stats.wilcoxon(e0, ea).pvalue) if meth != "frozen" else float("nan")
+                wp = float(stats.wilcoxon(e0, ea, alternative=WILCOXON_ALT).pvalue) if meth != "frozen" else float("nan")
                 sig = phys_signals(pred0, pred_a, Xt, anchor)
                 run_rows.append({"scenario": sc_name, "method": meth, "seed": seed,
                                  "n_target": int(len(yt)), "S_d": sd,
@@ -614,12 +628,12 @@ def main():
                 torch.cuda.empty_cache()
 
     Fz = pd.DataFrame(frozen_rows)
-    Fz.to_csv(OUT / "step2_frozen_check.csv", index=False)
+    Fz.to_csv(out_file("step2_frozen_check.csv"), index=False)
     R = pd.DataFrame(run_rows)
-    R.to_csv(OUT / "step2_nn_tta_runs.csv", index=False)
+    R.to_csv(out_file("step2_nn_tta_runs.csv"), index=False)
     S = pd.DataFrame(sample_rows, columns=["scenario", "method", "seed", "idx",
                                            "y", "pred_frozen", "pred_adapted"])
-    S.to_csv(OUT / "step2_nn_tta_samples.csv", index=False)
+    S.to_csv(out_file("step2_nn_tta_samples.csv"), index=False)
 
     # ---------------- 判据 1：载体有效性 ----------------
     carrier_ok = bool(Fz["carrier_ok"].all())
@@ -638,7 +652,7 @@ def main():
                      "min_delta_r2": float(g["delta_r2"].min()),
                      "n_harmful_sig": int(g["harmful"].sum())})
     V = pd.DataFrame(summ)
-    V.to_csv(OUT / "step2_nn_tta_summary.csv", index=False)
+    V.to_csv(out_file("step2_nn_tta_summary.csv"), index=False)
     reversal = bool((V[V["method"] != "frozen"]["n_harmful_sig"] > 0).any())
     print("\n=== 判据 2：NN 池反转证据 ===")
     print(V.to_string(index=False))
@@ -654,7 +668,7 @@ def main():
             auc_rows.append({"signal": sg,
                              "auc": float(roc_auc_score(Ra["harmful"], Ra[sg]))})
     A = pd.DataFrame(auc_rows)
-    A.to_csv(OUT / "step2_nn_physics_auc.csv", index=False)
+    A.to_csv(out_file("step2_nn_physics_auc.csv"), index=False)
     best_auc = float(A["auc"].max()) if len(A) else float("nan")
     print("\n=== 判据 3：物理信号 AUC（NN 池）===")
     print(A.to_string(index=False) if len(A) else "harmful 样本不足，无法计算 AUC")
@@ -665,7 +679,7 @@ def main():
                "runtime_min": round((time.time() - t0) / 60, 2),
                "assumptions": {"optimizer": "Adam", "lambda_phys": LAMBDA_PHYS,
                                "tent_lr": TENT_LR, "K": K, "batch_stream": BATCH_STREAM}}
-    (OUT / "step2_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    (out_file("step2_summary.json")).write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     print(f"\nruntime={summary['runtime_min']} min, outputs -> {OUT}")
 
 

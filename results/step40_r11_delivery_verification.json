@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "protocol_id": "r11_weis_sentinel2_external_v1",
+  "generated_utc": "2026-12-28T17:25:56.752144+00:00",
+  "main_pages": 45,
+  "supplement_pages": 7,
+  "independent_package_pages": 45,
+  "abstract_words": 193,
+  "cover_letter_words": 395,
+  "main_zip_entries": 24,
+  "supplementary_zip_entries": 18,
+  "weis_ds_files": 8,
+  "weis_windows_verified": 1880,
+  "weis_requests_verified": 1880,
+  "logs": {
+    "main": {
+      "undefined_or_fatal": false,
+      "max_overfull_pt": 1.20125
+    },
+    "supplement": {
+      "undefined_or_fatal": false,
+      "max_overfull_pt": 0.0
+    },
+    "independent_package": {
+      "undefined_or_fatal": false,
+      "max_overfull_pt": 1.20125
+    }
+  },
+  "word_cover_letter_synchronized": true,
+  "scientific_summary": {
+    "zero_transfer": "Four Korean lakes; small offline-AdaBN average gain, not causal batch evidence",
+    "fixed_threshold_gate": "60/110 harmful clean batches unconditional versus 2/110 gated",
+    "adaptations": "15 adaptations, two harmful; zero-harm did not transfer",
+    "frozen_comparison": "RMSE 0.557 gated versus 0.558 frozen; no material gain",
+    "full_batch_sensitivity": "98 batches, 10 adaptations in one lake, one harmful adaptation",
+    "aquacorr_status": "Strict non-U.S. primary validation not executable; no model outcomes claimed",
+    "external_recalibration": false
+  },
+  "files": [
+    {
+      "path": "C:\\Users\\15203\\Desktop\\水色验证门\\paper_mdpi\\main_mdpi.pdf",
+      "bytes": 2331841,
+      "sha256": "0b4c3c21ebedd86a1d5068e1c2f22e75a9a4332bc7dab7a51bb092c222049288"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\水色验证门\\paper_mdpi\\supplement\\supplement.pdf",
+      "bytes": 185276,
+      "sha256": "7291a8330750c04bfe9667806411d3b9fc0f96d407a8182a3dfd8394f6e3ade1"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\水色验证门\\paper_mdpi\\water_main_package.zip",
+      "bytes": 4385411,
+      "sha256": "ab5b685b25dcdc7788433e11319585dfb1f44014e3c6c9a3b02a404bda27e20b"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\水色验证门\\paper_mdpi\\water_supplementary_files.zip",
+      "bytes": 5070846,
+      "sha256": "5bf6c7ec683e4d09911b0db164670e940d64298dc694af364732466aec98c0e1"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\水色验证门\\paper_mdpi\\cover_letter_water.docx",
+      "bytes": 8397,
+      "sha256": "8715218547765e7ce3b04e6c4fec233f2724b17092f74967682d88202ce50177"
+    }
+  ]
+}

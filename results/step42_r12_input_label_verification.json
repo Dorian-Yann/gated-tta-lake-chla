@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "protocol_id": "r12_reviewer_revision_v1",
+  "radiometry_scenes_verified": 792,
+  "radiometry_scenes_total": 792,
+  "radiometry_verified_baselines": {
+    "2.12": 420,
+    "3.0": 79,
+    "4.0": 89,
+    "5.09": 37,
+    "5.1": 117,
+    "5.11": 50
+  },
+  "primary_records_reconstructed": 1758,
+  "primary_xml_records": 1758,
+  "primary_fallback_records": 0,
+  "max_band_abs_diff": 1.1102230246251565e-16,
+  "spatial_cv_median": 0.05353179130226704,
+  "spatial_cv_p90": 0.5043058927491664,
+  "records_with_negative_cells": 54,
+  "label_consistency_zero_transfer_rows": 8060,
+  "label_consistency_gate_lakes": [
+    14744
+  ],
+  "source_version_difference_explained": false,
+  "source_version_limitation": "Public fields do not establish why raw and OOF labels differ; raw itemCloa remains primary and OOF is diagnostic only."
+}

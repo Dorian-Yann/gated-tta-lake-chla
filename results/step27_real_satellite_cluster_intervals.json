@@ -1,0 +1,35 @@
+{
+  "pooled": {
+    "frozen_rmse_ci95": [
+      0.32213228481476625,
+      0.7406697836633941
+    ],
+    "adabn_rmse_ci95": [
+      0.42113231978626997,
+      0.7130508615087837
+    ],
+    "delta_adabn_minus_frozen_ci95": [
+      -0.09408732726063362,
+      0.1804064535309186
+    ]
+  },
+  "macro_waterbody": {
+    "frozen_rmse_ci95": [
+      0.2433939089644281,
+      0.662500192731273
+    ],
+    "adabn_rmse_ci95": [
+      0.35910496509443285,
+      0.7039614172388865
+    ],
+    "delta_adabn_minus_frozen_ci95": [
+      -0.040798090581987724,
+      0.18643969760128565
+    ]
+  },
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 20261228,
+  "independent_unit": "whole_waterbody",
+  "n_waterbodies": 8,
+  "seed_handling": "all five seeds paired within every lake bootstrap replicate"
+}

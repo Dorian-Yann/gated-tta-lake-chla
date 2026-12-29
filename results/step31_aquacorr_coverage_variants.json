@@ -1,0 +1,111 @@
+{
+  "scope": "coverage only; no model outcomes",
+  "tracks": {
+    "strict_post2023": {
+      "rows": 76,
+      "sites": 56,
+      "sources": {
+        "AquaMatch": 75,
+        "ChemLotUS": 1
+      },
+      "years": [
+        2023
+      ],
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_s2_b8a_strict_post2023_pre_geo.parquet"
+    },
+    "strict_all_years": {
+      "rows": 1337,
+      "sites": 553,
+      "sources": {
+        "AquaMatch": 1197,
+        "AquaMatch,AquaSat_v1": 59,
+        "AquaMatch,ChemLotUS": 55,
+        "ChemLotUS": 26
+      },
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_s2_b8a_strict_all_years_pre_geo.parquet"
+    },
+    "extraction_all_years": {
+      "rows": 1337,
+      "sites": 553,
+      "sources": {
+        "AquaMatch": 1197,
+        "AquaMatch,AquaSat_v1": 59,
+        "AquaMatch,ChemLotUS": 55,
+        "ChemLotUS": 26
+      },
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_s2_b8a_extraction_all_years_pre_geo.parquet"
+    },
+    "recommended_all_methods": {
+      "rows": 2814,
+      "sites": 790,
+      "sources": {
+        "AquaMatch": 2674,
+        "AquaMatch,AquaSat_v1": 59,
+        "AquaMatch,ChemLotUS": 55,
+        "ChemLotUS": 26
+      },
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_s2_b8a_recommended_all_methods_pre_geo.parquet"
+    },
+    "all_methods_qc": {
+      "rows": 24253,
+      "sites": 8099,
+      "sources": {
+        "AquaMatch": 23189,
+        "AquaMatch,AquaSat_v1": 405,
+        "Caravan-Qual": 253,
+        "GLORIA": 186,
+        "AquaSat_v1": 123,
+        "AquaMatch,ChemLotUS": 60,
+        "ChemLotUS": 33,
+        "SeaBASS": 4
+      },
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_s2_b8a_all_methods_qc_pre_geo.parquet"
+    }
+  }
+}

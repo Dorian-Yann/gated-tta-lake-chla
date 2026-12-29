@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "protocol_id": "r12_reviewer_revision_v1",
+  "main_pages": 46,
+  "supplement_pages": 9,
+  "independent_package_pages": 46,
+  "abstract_words": 199,
+  "cover_letter_words": 397,
+  "logs": {
+    "main_overfull_pt": 1.20125,
+    "supplement_overfull_pt": 0,
+    "package_overfull_pt": 1.20125
+  },
+  "deterministic_regression": "passed",
+  "full_xml_scenes": 792,
+  "reconstructed_primary_windows": 1758,
+  "radiometry_fallback_primary": 0,
+  "spatial_negative_cell_records": 54,
+  "operational_estimand_rows": 9,
+  "batch_sensitivity_independent_reconciliation": {
+    "batch32": {
+      "clean_events": 220,
+      "adapt": 65,
+      "uncond_harm": 118,
+      "gated_harm": 29,
+      "rmse": [
+        0.5701336574224614,
+        0.5935602649032277,
+        0.5739381822962798
+      ]
+    },
+    "batch96": {
+      "clean_events": 70,
+      "adapt": 7,
+      "uncond_harm": 37,
+      "gated_harm": 0,
+      "rmse": [
+        0.5500419416645168,
+        0.5786597121688396,
+        0.5498663158152918
+      ]
+    },
+    "full64_rebatch": {
+      "clean_events": 95,
+      "adapt": 16,
+      "uncond_harm": 52,
+      "gated_harm": 4,
+      "rmse": [
+        0.558183897660905,
+        0.582123823381556,
+        0.5586152325492183
+      ]
+    },
+    "label_consistency_raw_oof_exact": {
+      "clean_events": 25,
+      "adapt": 0,
+      "uncond_harm": 21,
+      "gated_harm": 0,
+      "rmse": [
+        0.5363454838858652,
+        0.5817960828780061,
+        0.5363454838858652
+      ]
+    },
+    "origin_offset32": {
+      "clean_events": 105,
+      "adapt": 14,
+      "uncond_harm": 61,
+      "gated_harm": 2,
+      "rmse": [
+        0.5563437927725162,
+        0.583761091202318,
+        0.5555005609838064
+      ]
+    },
+    "primary_terminal_partial": {
+      "clean_events": 110,
+      "adapt": 15,
+      "uncond_harm": 60,
+      "gated_harm": 2,
+      "rmse": [
+        0.5575631249169787,
+        0.5824182655364301,
+        0.557147805910261
+      ]
+    },
+    "reverse_station_within_date": {
+      "clean_events": 110,
+      "adapt": 15,
+      "uncond_harm": 58,
+      "gated_harm": 3,
+      "rmse": [
+        0.5581592292659387,
+        0.5828143088394929,
+        0.5579086163911183
+      ]
+    },
+    "within_1d_single_lake": {
+      "clean_events": 25,
+      "adapt": 2,
+      "uncond_harm": 14,
+      "gated_harm": 0,
+      "rmse": [
+        0.503989775101174,
+        0.5309323877770786,
+        0.5046664453981449
+      ]
+    }
+  },
+  "constructions_with_harmful_adaptation": "5/6",
+  "remaining_limitations": [
+    "Raw/OOF source-version cause unresolved",
+    "No water-specific atmospheric-correction validation",
+    "Three-lake and few-adaptation external inference",
+    "No external recalibration or same-day full gate"
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\main_mdpi.pdf",
+      "bytes": 2339461,
+      "sha256": "de0e6e3444798bb790d7a293f602f125cc50f53606f413a67cc75e091a706ae7"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\supplement\\supplement.pdf",
+      "bytes": 210140,
+      "sha256": "017165cc0a7d82a6fff9d9f5608363311f33af78b2e1ce3d29adf93122af81ac"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\water_main_package.zip",
+      "bytes": 4393231,
+      "sha256": "f13455fe71ef7c26616a688bb17decb7cbfacb13b259e2b35a0a35441aa20fc6"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\water_supplementary_files.zip",
+      "bytes": 11468693,
+      "sha256": "d3d9192184b956d7959cab081c7509d1dccaf7a38713f75c4c3743799d41a2be"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\cover_letter_water.docx",
+      "bytes": 8431,
+      "sha256": "11e4cdabe6651e59596a025632cbec5e31c9c4c27e7cf5dad61321d88a47b6c1"
+    }
+  ]
+}

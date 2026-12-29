@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "protocol_id": "r11_weis_sentinel2_external_v1",
+  "candidate_sha256_verified": true,
+  "zero_transfer_reconciled_rows": 15,
+  "gate_reconciled_seed_lake_rows": 15,
+  "rejected_batches_use_frozen_fallback": true,
+  "primary_gate": {
+    "n_lakes": 3,
+    "n_seeds": 5,
+    "n_scored_clean_samples_mean_per_seed": 1328.0,
+    "rmse_frozen": 0.5575631249169787,
+    "rmse_uncond": 0.5824182655364301,
+    "rmse_gated": 0.557147805910261,
+    "delta_uncond_minus_frozen": 0.024855140619451377,
+    "delta_gated_minus_uncond": -0.02527045962616903,
+    "delta_gated_minus_frozen": -0.00041531900671765154,
+    "delta_uncond_minus_frozen_ci95": [
+      0.01947532065685087,
+      0.04024069038223599
+    ],
+    "delta_gated_minus_uncond_ci95": [
+      -0.040246952445056605,
+      -0.01727357001268859
+    ],
+    "delta_gated_minus_frozen_ci95": [
+      -0.0017724564842471757,
+      0.0022017506441622814
+    ],
+    "harm_rate_uncond_mean_per_seed": 0.5454545454545455,
+    "harm_rate_gated_mean_per_seed": 0.01818181818181818,
+    "delta_harm_gated_minus_uncond": -0.5272727272727273,
+    "delta_harm_gated_minus_uncond_ci95": [
+      -0.6,
+      -0.4000000000000001
+    ],
+    "n_adapt": 15,
+    "n_harmful_adapt": 2,
+    "n_harm_uncond": 60,
+    "n_harm_gated": 2,
+    "n_reject": 2,
+    "n_batches_scored": 110
+  },
+  "full_batch_sensitivity": {
+    "n_lakes": 3,
+    "n_seeds": 5,
+    "n_scored_clean_samples_mean_per_seed": 1254.4,
+    "rmse_frozen": 0.5556468658387501,
+    "rmse_uncond": 0.5809091474177449,
+    "rmse_gated": 0.5547608682231903,
+    "delta_uncond_minus_frozen": 0.025262281578994794,
+    "delta_gated_minus_uncond": -0.026148279194554647,
+    "delta_gated_minus_frozen": -0.0008859976155598526,
+    "delta_uncond_minus_frozen_ci95": [
+      0.018044765181880917,
+      0.039426408236730826
+    ],
+    "delta_gated_minus_uncond_ci95": [
+      -0.039426408236730826,
+      -0.018044765181880917
+    ],
+    "delta_gated_minus_frozen_ci95": [
+      -0.0016985224362593976,
+      0.0
+    ],
+    "harm_rate_uncond_mean_per_seed": 0.5526315789473684,
+    "harm_rate_gated_mean_per_seed": 0.010526315789473684,
+    "delta_harm_gated_minus_uncond": -0.5421052631578946,
+    "delta_harm_gated_minus_uncond_ci95": [
+      -0.58,
+      -0.43
+    ],
+    "n_adapt": 10,
+    "n_harmful_adapt": 1,
+    "n_harm_uncond": 54,
+    "n_harm_gated": 1,
+    "n_reject": 1,
+    "n_batches_scored": 98
+  },
+  "raw_label_provenance": {
+    "primary_label": "raw itemCloa; oof y_true not substituted",
+    "candidate_rows": 1904,
+    "exact_raw_oof_rows": 1008,
+    "within_0_01_rows": 1008,
+    "max_abs_raw_oof_difference": 117.6,
+    "limitation": "Public raw and OOF releases are not label-identical; raw itemCloa remains the preregistered truth."
+  },
+  "claim_boundary": "Four-lake zero-transfer evidence and three-lake +/-3-day fixed-threshold pilot; no external recalibration or same-day gate claim."
+}

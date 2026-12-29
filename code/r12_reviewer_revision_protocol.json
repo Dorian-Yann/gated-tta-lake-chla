@@ -1,0 +1,63 @@
+{
+  "protocol_id": "r12_reviewer_revision_v1",
+  "date_utc": "2026-12-29",
+  "status": "fixed_before_new_radiometry_coverage_or_sensitivity_outcomes",
+  "scope": "Reviewer-driven revision of the R11 WEIS pilot. The frozen R11 reviewer reports and forensic audit remain unchanged.",
+  "deterministic_fixes": {
+    "label_rule": "Align implementation to the released 0.01-700 micrograms/L range. Report that no frozen candidate or QC record is below 0.1.",
+    "gate_bootstrap": "Use mean over seeds of per-seed clean-sample-weighted RMSE in both step37 and step38. Identical RNG and inputs must reproduce identical intervals.",
+    "corruption_state": "FD, features and gain correction must use the same corrupted raw-band state. Compare every corrected primary batch decision and outcome with the frozen backup.",
+    "band_reconciliation": "Require B02/B03/B04/B08 columns by joining the QC matchups. Do not describe post-prediction arithmetic as input reconstruction.",
+    "realized_corruption": "Nominal target 10 percent; report realized counts and denominators."
+  },
+  "radiometry": {
+    "scope": "All 792 unique assigned Sentinel-2 scenes, not a lexical representative subset",
+    "selection": "Every assigned item_id; existing valid XML may be cached",
+    "required_fields": ["item_id", "processing_baseline", "BOA_ADD_OFFSET", "BOA_QUANTIFICATION_VALUE", "metadata_file", "radiometry_verified"],
+    "success_rule": "Every scene has a parseable product XML, one common offset across bands, quantification 10000, and offset consistent with the documented processing-baseline rule",
+    "failure_rule": "Preserve failures and coverage denominators. Do not claim complete closure unless every assigned scene passes. Resume retrievable failures.",
+    "downstream_rule": "Regenerate all matchup tables from actual XML values, compare band values and QC inclusion with the frozen R11 tables, and rerun models if any input changes."
+  },
+  "input_reconstruction": {
+    "scope": "Every primary-QC WEIS matchup",
+    "source": "Cached raw 6x5x5 NumPy windows and scene-specific actual radiometry",
+    "checks": "Array shape, finite DN, all 25 SCL cells equal 6, all 25 mask cells equal 255, and independent band reconstruction equal to the stored B02/B03/B04/B08 values within 1e-12",
+    "separation": "Input reconstruction, feature generation and post-prediction arithmetic are reported as distinct verification layers."
+  },
+  "label_provenance": {
+    "primary": "Raw itemCloa remains the only primary ground truth; OOF y_true is diagnostic and is never substituted",
+    "diagnostics": "Report exact and non-minor raw/OOF differences by lake and nested QC time track",
+    "consistency_subset": "abs(raw itemCloa - OOF y_true) < 1e-9, fixed without model outcomes",
+    "consistency_analysis": "Descriptive zero-transfer scoring on the consistency subset using existing source models. Gate analysis is run only if a preregistered full lake still supports five 64-sample batches; otherwise report not evaluable",
+    "unresolved": "If public fields cannot explain version differences, retain an explicit source-version limitation rather than inferring a cause."
+  },
+  "batch_construction_sensitivity": {
+    "analysis_type": "Reviewer-driven descriptive sensitivity, not a new confirmatory safety claim",
+    "seeds": [0, 1, 2, 3, 4],
+    "lakes": [14744, 14788, 14822],
+    "thresholds": "Same U.S. source calibration as R11; no WEIS labels used for threshold selection",
+    "burn_in_batches": 5,
+    "nominal_corruption_fraction": 0.1,
+    "corruption_rule": "Same per-lake-per-seed rounding and minimum-one rule; every variant re-injects and re-decides from its own batch stream",
+    "variants": [
+      {"id": "primary_terminal_partial", "batch_size": 64, "ordering": "hls_date asc, PT_NO asc, obs_date asc, match_id asc", "origin_offset": 0, "drop_terminal_partial": false},
+      {"id": "full64_rebatch", "batch_size": 64, "ordering": "primary", "origin_offset": 0, "drop_terminal_partial": true, "rule": "Retain the first floor(n/64)*64 chronological records before batching"},
+      {"id": "reverse_station_within_date", "batch_size": 64, "ordering": "hls_date asc, PT_NO desc, obs_date asc, match_id asc", "origin_offset": 0, "drop_terminal_partial": false},
+      {"id": "origin_offset32", "batch_size": 64, "ordering": "primary", "origin_offset": 32, "drop_terminal_partial": false, "rule": "Discard the first 32 chronological records per lake before batching and report reduced support"},
+      {"id": "batch32", "batch_size": 32, "ordering": "primary", "origin_offset": 0, "drop_terminal_partial": false},
+      {"id": "batch96", "batch_size": 96, "ordering": "primary", "origin_offset": 0, "drop_terminal_partial": false}
+    ],
+    "reporting": "Report per-variant support, adaptation count, unconditional and gated harm events, actual-adapt conditional harm and RMSE. Do not treat variant events as independent replications or tune thresholds after seeing results."
+  },
+  "time_window_sensitivity": {
+    "rule": "Before outcome inspection, use the within-1-day QC track only for a prespecified full lake retaining at least 320 records. Hylak 14744 has 384 and is the sole eligible lake. Rebuild 64-sample batches, reinject and redecide with unchanged source thresholds. Same-day has no eligible lake and remains not evaluable.",
+    "claim": "Single-lake descriptive time-window sensitivity, not independent replication"
+  },
+  "claim_rules": {
+    "independent_unit": "Whole lake",
+    "repeated_events": "Lake-by-seed batch events are not independent deployments",
+    "intervals": "Three-lake descriptive whole-lake intervals only",
+    "external_scope": "Algorithmic pilot on the constructed WEIS matchups; SCL/mask do not validate water-color atmospheric correction, and spatial/temporal mismatch remains an alternative explanation",
+    "practical_rule": "Frozen is a conservative no-adaptation default against adaptation-added harm, not a monitoring-safety guarantee"
+  }
+}

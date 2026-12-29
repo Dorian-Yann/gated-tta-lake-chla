@@ -1,0 +1,17 @@
+{
+  "sample_counts": {
+    "GLORIA": {
+      "n_samples": 452,
+      "n_waterbodies": 51
+    },
+    "China18": {
+      "n_samples": 539,
+      "n_waterbodies": 18
+    }
+  },
+  "scope": "RSR-equivalent in-situ spectra only, not actual satellite matchups",
+  "sensor_response_source": "NODA mirror of PySpectral RSR data v1.3.2",
+  "zero_transfer_metrics": 80,
+  "within_lake_metrics": 320,
+  "legacy_files_overwritten": false
+}

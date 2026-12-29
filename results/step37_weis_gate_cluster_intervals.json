@@ -1,0 +1,29 @@
+{
+  "n_lakes": 3,
+  "n_boot": 2000,
+  "interval_unit": "whole_lake_cluster_bootstrap_all_seeds_paired",
+  "rmse_frozen_ci95": [
+    0.4933698620291624,
+    0.7091865941139305
+  ],
+  "rmse_uncond_ci95": [
+    0.514223545480077,
+    0.7494272844961665
+  ],
+  "rmse_gated_ci95": [
+    0.4915974055449152,
+    0.7091803320511099
+  ],
+  "delta_uncond_minus_frozen_ci95": [
+    0.01947532065685087,
+    0.04024069038223599
+  ],
+  "delta_gated_minus_uncond_ci95": [
+    -0.040246952445056605,
+    -0.01727357001268859
+  ],
+  "delta_gated_minus_frozen_ci95": [
+    -0.0017724564842471757,
+    0.0022017506441622814
+  ]
+}

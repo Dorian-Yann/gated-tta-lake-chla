@@ -1,0 +1,852 @@
+{
+  "scope": "pre-geographic coverage/QC only; no model outcomes",
+  "source_file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_matchups.parquet",
+  "source_md5": "a3a7d63e46b67ac1e43265ca738422e6",
+  "rows": 1984387,
+  "row_groups": 16,
+  "columns": 207,
+  "official_reconciliation": {
+    "passed_qc": 935740,
+    "coord_centroid": 98165,
+    "unique_sites": 202029,
+    "chla_nonnull": 616327,
+    "chla_recommended": 147929,
+    "chla_extraction_or_lab": 137815
+  },
+  "expected": {
+    "total_matchups": 1984387,
+    "passed_qc": 935740,
+    "unique_sites": 202029,
+    "coord_centroid_matchups": 98165,
+    "chla_matchups": 616327,
+    "chla_recommended": 147929,
+    "chla_extraction_or_lab": 137815
+  },
+  "target": "S2A/S2B B8A variant; AquaCorr has no B08 column",
+  "sensor_bands": {
+    "S2A": {
+      "B02": "rrs_492",
+      "B03": "rrs_560",
+      "B04": "rrs_665",
+      "B8A": "rrs_865",
+      "SWIR1": "rrs_1614"
+    },
+    "S2B": {
+      "B02": "rrs_492",
+      "B03": "rrs_559",
+      "B04": "rrs_665",
+      "B8A": "rrs_864",
+      "SWIR1": "rrs_1610"
+    }
+  },
+  "t0": "2023-01-01",
+  "swir1_max": 0.01,
+  "sequential_qc_stages": [
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 32462,
+      "sites_cumulative": 5604
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 3246,
+      "sites_cumulative": 1342
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 1909,
+      "sites_cumulative": 956
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 1909,
+      "sites_cumulative": 956
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 1506,
+      "sites_cumulative": 787
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 440,
+      "sites_cumulative": 238
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 440,
+      "sites_cumulative": 238
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 440,
+      "sites_cumulative": 238
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 440,
+      "sites_cumulative": 238
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 13,
+      "sites_cumulative": 11
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 33776,
+      "sites_cumulative": 5307
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 4487,
+      "sites_cumulative": 1815
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 2943,
+      "sites_cumulative": 1440
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 2943,
+      "sites_cumulative": 1440
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 2545,
+      "sites_cumulative": 1254
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 208,
+      "sites_cumulative": 106
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 208,
+      "sites_cumulative": 106
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 208,
+      "sites_cumulative": 106
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 208,
+      "sites_cumulative": 106
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 1,
+      "sites_cumulative": 1
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 35429,
+      "sites_cumulative": 4793
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 4535,
+      "sites_cumulative": 1400
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 2987,
+      "sites_cumulative": 1127
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 2987,
+      "sites_cumulative": 1127
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 2283,
+      "sites_cumulative": 834
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 61,
+      "sites_cumulative": 38
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 61,
+      "sites_cumulative": 38
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 61,
+      "sites_cumulative": 38
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 61,
+      "sites_cumulative": 38
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 31004,
+      "sites_cumulative": 5322
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 2066,
+      "sites_cumulative": 528
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 1206,
+      "sites_cumulative": 438
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 1206,
+      "sites_cumulative": 438
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 524,
+      "sites_cumulative": 223
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 14892,
+      "sites_cumulative": 1859
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 2566,
+      "sites_cumulative": 584
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 1654,
+      "sites_cumulative": 469
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 1654,
+      "sites_cumulative": 469
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 1056,
+      "sites_cumulative": 297
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 42,
+      "sites_cumulative": 21
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 42,
+      "sites_cumulative": 21
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 42,
+      "sites_cumulative": 21
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 42,
+      "sites_cumulative": 21
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 9,
+      "sites_cumulative": 9
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 1895,
+      "sites_cumulative": 915
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 15984,
+      "sites_cumulative": 2474
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 963,
+      "sites_cumulative": 346
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 534,
+      "sites_cumulative": 245
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 534,
+      "sites_cumulative": 245
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 50,
+      "sites_cumulative": 35
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 33436,
+      "sites_cumulative": 3988
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 2014,
+      "sites_cumulative": 494
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 1370,
+      "sites_cumulative": 404
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 1370,
+      "sites_cumulative": 404
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 838,
+      "sites_cumulative": 179
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 9,
+      "sites_cumulative": 8
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 9,
+      "sites_cumulative": 8
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 9,
+      "sites_cumulative": 8
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 9,
+      "sites_cumulative": 8
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 32008,
+      "sites_cumulative": 4190
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 4044,
+      "sites_cumulative": 935
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 2568,
+      "sites_cumulative": 749
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 2568,
+      "sites_cumulative": 749
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 708,
+      "sites_cumulative": 256
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 32082,
+      "sites_cumulative": 2242
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 4030,
+      "sites_cumulative": 871
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 2987,
+      "sites_cumulative": 761
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 2987,
+      "sites_cumulative": 761
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 1770,
+      "sites_cumulative": 578
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 39924,
+      "sites_cumulative": 4993
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 1919,
+      "sites_cumulative": 507
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 1118,
+      "sites_cumulative": 403
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 1118,
+      "sites_cumulative": 403
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 662,
+      "sites_cumulative": 253
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 80,
+      "sites_cumulative": 50
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 80,
+      "sites_cumulative": 50
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 80,
+      "sites_cumulative": 50
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 80,
+      "sites_cumulative": 50
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 6,
+      "sites_cumulative": 6
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 41656,
+      "sites_cumulative": 4703
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 4966,
+      "sites_cumulative": 1420
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 2918,
+      "sites_cumulative": 1100
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 2918,
+      "sites_cumulative": 1100
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 829,
+      "sites_cumulative": 382
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 141,
+      "sites_cumulative": 58
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 141,
+      "sites_cumulative": 58
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 141,
+      "sites_cumulative": 58
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 141,
+      "sites_cumulative": 58
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 9,
+      "sites_cumulative": 4
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 39718,
+      "sites_cumulative": 7228
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 3659,
+      "sites_cumulative": 1384
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 2312,
+      "sites_cumulative": 1106
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 2312,
+      "sites_cumulative": 1106
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 1718,
+      "sites_cumulative": 765
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 163,
+      "sites_cumulative": 72
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 163,
+      "sites_cumulative": 72
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 163,
+      "sites_cumulative": 72
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 163,
+      "sites_cumulative": 72
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 38,
+      "sites_cumulative": 25
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 60847,
+      "sites_cumulative": 11164
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 887,
+      "sites_cumulative": 290
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 607,
+      "sites_cumulative": 253
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 607,
+      "sites_cumulative": 253
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 111,
+      "sites_cumulative": 56
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 45864,
+      "sites_cumulative": 3392
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 14173,
+      "sites_cumulative": 1719
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 9075,
+      "sites_cumulative": 1505
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 9075,
+      "sites_cumulative": 1505
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 1546,
+      "sites_cumulative": 336
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "S2A/S2B",
+      "rows_cumulative": 31523,
+      "sites_cumulative": 3278
+    },
+    {
+      "stage": "post_2023-01-01",
+      "rows_cumulative": 13273,
+      "sites_cumulative": 1868
+    },
+    {
+      "stage": "passed_qc",
+      "rows_cumulative": 8987,
+      "sites_cumulative": 1672
+    },
+    {
+      "stage": "coord_centroid_zero",
+      "rows_cumulative": 8987,
+      "sites_cumulative": 1672
+    },
+    {
+      "stage": "chla_present_and_0.01_to_700",
+      "rows_cumulative": 982,
+      "sites_cumulative": 182
+    },
+    {
+      "stage": "extraction_lab_recommended_not_outlier",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "same_calendar_day",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "four_bands_and_swir_finite",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "physical_reflectance_range",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    },
+    {
+      "stage": "swir1_water_purity_le_0.01",
+      "rows_cumulative": 0,
+      "sites_cumulative": 0
+    }
+  ],
+  "pre_geo_pool": {
+    "rows": 76,
+    "sites": 56,
+    "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_s2_b8a_pre_geo.parquet"
+  },
+  "country_and_lake_mapping_completed": false
+}

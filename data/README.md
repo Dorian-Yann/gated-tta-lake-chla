@@ -1,4 +1,13 @@
-# Data and code for: Spatial separation, not lake-level data leakage, governs the generalisation of machine-learning lake chlorophyll-a retrieval from Landsat
+# U.S. matchup tables and original companion-package provenance
+
+This file preserves the provenance of the included U.S. Landsat-8 and
+Sentinel-2 matchup tables. For the Chinese, GLORIA, AquaCorr, WEIS and actual
+Sentinel-2 external stages added in R9-R13, see `EXTERNAL_DATA.md`. The `src/`
+and `out/` paths quoted in the original companion-package instructions below
+refer to that upstream package; this repository's current pipeline is under
+`../code/` and `../results/`.
+
+# Original companion package: Spatial separation, not lake-level data leakage, governs the generalisation of machine-learning lake chlorophyll-a retrieval from Landsat
 
 This package contains the derived matchup tables, the analysis code and the
 result tables for the manuscript. Raw satellite imagery is not redistributed;

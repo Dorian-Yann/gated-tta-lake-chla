@@ -1,0 +1,22 @@
+{
+  "scope": "candidate coverage only; no model outcomes",
+  "raw_oof_exact_station_date_matches": 46674,
+  "oof_unique_station_dates": 46933,
+  "match_fraction": 0.9944814948969808,
+  "max_abs_label_diff": 490.70000000000005,
+  "n_nonfinite_coordinate": 1233,
+  "selected_lakes_by_coverage_only": [
+    14788,
+    14744,
+    14729,
+    14822
+  ],
+  "selected_rows": 1904,
+  "selected_same_day": 375,
+  "selected_within_1d": 976,
+  "selected_within_3d": 1904,
+  "selected_station_count": 17,
+  "target_sensor": "Sentinel-2 B08 (not B8A)",
+  "raw_data_source": "paper1_dataset_v1 raw_water_quality_measurements.parquet + public oof/hls metadata",
+  "no_api_key_used": true
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "L8/L9 coverage only; no model outcomes",
+  "tracks": {
+    "strict_post2023": {
+      "rows": 30,
+      "sites": 22,
+      "sources": {
+        "AquaMatch": 29,
+        "ChemLotUS": 1
+      },
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_landsat_strict_post2023_pre_geo.parquet"
+    },
+    "all_methods_post2023": {
+      "rows": 1607,
+      "sites": 1156,
+      "sources": {
+        "AquaMatch": 1593,
+        "Caravan-Qual": 13,
+        "ChemLotUS": 1
+      },
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_landsat_all_methods_post2023_pre_geo.parquet"
+    },
+    "strict_all_years": {
+      "rows": 858,
+      "sites": 393,
+      "sources": {
+        "AquaMatch": 564,
+        "AquaMatch,AquaSat_v1": 271,
+        "ChemLotUS": 14,
+        "AquaMatch,ChemLotUS": 9
+      },
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_landsat_strict_all_years_pre_geo.parquet"
+    },
+    "all_methods_qc": {
+      "rows": 14688,
+      "sites": 7047,
+      "sources": {
+        "AquaMatch": 12331,
+        "AquaMatch,AquaSat_v1": 1450,
+        "AquaSat_v1": 472,
+        "GLORIA": 281,
+        "Caravan-Qual": 128,
+        "ChemLotUS": 15,
+        "AquaMatch,ChemLotUS": 9,
+        "SeaBASS": 2
+      },
+      "file": "C:\\Users\\15203\\Desktop\\水色验证门\\data\\external\\aquacorr\\aquacorr_landsat_all_methods_qc_pre_geo.parquet"
+    }
+  }
+}

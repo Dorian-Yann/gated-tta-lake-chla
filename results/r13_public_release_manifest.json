@@ -1,0 +1,50 @@
+{
+  "release": "R13 reproducibility snapshot",
+  "created_utc": "2026-12-29T03:05:46.133706+00:00",
+  "public_file_count": 330,
+  "public_bytes": 92487768,
+  "python_scripts": 64,
+  "derived_data_sha256": "7dc9332ae4cc51931fbd843f32e1205a5c6bf1f6045d99f5d9f4b0d543b125b2",
+  "ds_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "verification": {
+    "r13_delivery_passed": true,
+    "ds1_ds19_complete": true,
+    "no_manuscript_or_pdf_files": true,
+    "derived_data_zip_valid": true
+  },
+  "excluded": [
+    "manuscript sources and PDFs",
+    "supplement PDF",
+    "cover letters and submission packages",
+    "review-process files",
+    "full satellite scenes",
+    "AquaCorr 377 MB source Parquet",
+    "third-party raw archives",
+    "temporary downloads and access tokens",
+    "local backups and personal paths"
+  ],
+  "notes": [
+    "R13 is writing-only relative to R12 experimental results.",
+    "External raw data sources and licences are documented in data/EXTERNAL_DATA.md."
+  ]
+}

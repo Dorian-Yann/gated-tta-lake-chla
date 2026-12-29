@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "revision": "R13 nature-writing structural compression",
+  "main_pages_before": 46,
+  "main_pages_after": 35,
+  "supplement_pages": 12,
+  "pdf_text_words_before": 27760,
+  "pdf_text_words_after": 20462,
+  "pdf_text_reduction_fraction": 0.2628962536023055,
+  "source_bytes_before": 179323,
+  "source_bytes_after": 135315,
+  "abstract_words": 198,
+  "cover_letter_words": 393,
+  "contribution_items_before": 7,
+  "contribution_items_after": 3,
+  "logs": {
+    "main": 1.20125,
+    "supplement": 0,
+    "independent_package": 1.20125
+  },
+  "independent_package_pages": 35,
+  "title_synchronized": true,
+  "word_cover_letter_synchronized": true,
+  "experimental_numbers_changed": false,
+  "s11_added": true,
+  "s10_s11_main_text_cross_references_verified": true,
+  "s11_sections": [
+    "zero-count derivations and support denominators",
+    "stress, terminal-batch and leakage details",
+    "threshold re-derivation and sampling uncertainty",
+    "executor prediction paths and SAR decomposition",
+    "composition, agency and harmonized-label sensitivity",
+    "physical interpretation, red-edge detail and guardrail scope"
+  ],
+  "scope": "Writing-only restructuring with S11 evidence relocation. R12 code, results, supplementary data and evidence boundaries retained.",
+  "files": [
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\main_mdpi.pdf",
+      "bytes": 2253595,
+      "sha256": "780e559bb7daf3f4f5a528dd8941f6e4e06d0a76a1334f825cf425b7245a43f8"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\supplement\\supplement.pdf",
+      "bytes": 249153,
+      "sha256": "5d5b578f52d111b76ef048120ba7d8abaa76063c31670a74749a088e200cd349"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\water_main_package.zip",
+      "bytes": 4310423,
+      "sha256": "658f0850deec4bb4b0c25d2ade6f5f69d5c0b884c064627f6b574e0273420c35"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\water_supplementary_files.zip",
+      "bytes": 11504195,
+      "sha256": "5f9415269bcf54e9e24f9fafd4b4c2790167e5ab68cf8670a6e5e6c3635fb6bd"
+    },
+    {
+      "path": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\cover_letter_water.docx",
+      "bytes": 8400,
+      "sha256": "f088020fdecc99d61dab41415d36ac538afe072d3ef573d1963e66f45e3ad69c"
+    }
+  ]
+}

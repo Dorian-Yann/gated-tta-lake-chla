@@ -1,0 +1,16 @@
+{
+  "alternative": "less",
+  "method": "auto",
+  "zero_method": "wilcox",
+  "alpha": 0.05,
+  "effect_delta_r2": 0.02,
+  "scipy": "1.17.1",
+  "mdn_max_abs_p_two_sided_diff_vs_legacy": 0.664253335700836,
+  "rf_max_abs_delta_r2_diff_vs_legacy": 0.003339526066753253,
+  "n_run_rows": 180,
+  "n_summary_rows": 36,
+  "n_inert_s_runs_not_evaluated": 20,
+  "duplicate_run_keys": 0,
+  "missing_p_values": 0,
+  "legacy_files_overwritten": false
+}

@@ -1,0 +1,50 @@
+{
+  "protocol_id": "r10_china18_real_sentinel2_v1",
+  "generated_utc": "2026-12-28T14:27:28.628970+00:00",
+  "input_sha256": {
+    "Water parameter.csv": "bcf8b93636497cbeaa6bd9bab4df7da9017cec3e42e9dcac2db7c270bff90e21",
+    "Remote sensing reflectance.csv": "5f26d553bffc1b572aa370c2f334917a86333a259182cdd2ab81af8c23b7e438",
+    "Rrs_qc_flag.csv": "3dc039057b23ea17141d0a1a349b520c5e64b2efcbbcd5915cf59db37e0356cf",
+    "Water_parameter_qc_flag.csv": "d2560e6b0cc45582a5f25437097860dbd8d28a8125e50760b36194351a1f6e38"
+  },
+  "n_input_records": 539,
+  "n_assigned": 132,
+  "n_timestamp_second_overflow": 7,
+  "timestamp_overflow_rule": "seconds >= 60 normalized as elapsed seconds from midnight and flagged",
+  "n_no_same_day_scene": 407,
+  "n_windows_cached": 132,
+  "n_scenes_radiometry_verified": 15,
+  "n_assigned_scenes": 15,
+  "primary": {
+    "n_samples": 111,
+    "n_waterbodies": 8,
+    "n_lake_days": 10
+  },
+  "sensitivity": {
+    "n_samples": 111,
+    "n_waterbodies": 8,
+    "n_lake_days": 10
+  },
+  "primary_by_lake": {
+    "Lake Bosten": 17,
+    "Lake Chagan": 19,
+    "Lake Changdang": 13,
+    "Lake Dianchi": 6,
+    "Lake Erhai": 15,
+    "Lake Hong-tse": 11,
+    "Lake Hulun": 8,
+    "Lake Khanka": 22
+  },
+  "sensitivity_by_lake": {
+    "Lake Bosten": 17,
+    "Lake Chagan": 19,
+    "Lake Changdang": 13,
+    "Lake Dianchi": 6,
+    "Lake Erhai": 15,
+    "Lake Hong-tse": 11,
+    "Lake Hulun": 8,
+    "Lake Khanka": 22
+  },
+  "window_rule": "5x5 cells, 10 m target grid in item CRS, nearest resampling, 50 m square",
+  "model_outcomes_analyzed": false
+}

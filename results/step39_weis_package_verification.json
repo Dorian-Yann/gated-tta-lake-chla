@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "target": "C:\\Users\\15203\\Desktop\\水色验证门\\paper_mdpi\\water_supplementary_files.zip",
+  "bytes": 5070846,
+  "sha256": "5bf6c7ec683e4d09911b0db164670e940d64298dc694af364732466aec98c0e1",
+  "entries": 18,
+  "nested_entries": {
+    "DS8_weis_candidates_coverage_and_aquacorr_feasibility.zip": 11,
+    "DS9_weis_scene_assignments_and_radiometry.zip": 66,
+    "DS10_weis_real_matchups.zip": 7,
+    "DS11_weis_zero_transfer_predictions_and_metrics.zip": 5,
+    "DS12_weis_within_lake_label_pilot.zip": 2,
+    "DS13_weis_gate_batches_runs_and_intervals.zip": 5,
+    "DS14_weis_independent_reconciliation.zip": 6,
+    "DS15_weis_windows_requests_and_code.zip": 3770
+  },
+  "windows": 1880,
+  "requests": 1880,
+  "generated_utc": "2026-12-28T17:22:50.410988+00:00",
+  "reconciliation_source": "step38_weis_reconciliation.json: passed"
+}

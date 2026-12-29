@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "bytes": 11504195,
+  "sha256": "5f9415269bcf54e9e24f9fafd4b4c2790167e5ab68cf8670a6e5e6c3635fb6bd",
+  "top_entries": 22,
+  "xml_files": 792,
+  "windows": 1880,
+  "nested_entries": {
+    "DS9_weis_scene_assignments_and_radiometry.zip": 834,
+    "DS10_weis_real_matchups.zip": 7,
+    "DS13_weis_gate_batches_runs_and_intervals.zip": 5,
+    "DS14_weis_independent_reconciliation.zip": 6,
+    "DS15_weis_windows_requests_and_code.zip": 3777,
+    "DS16_weis_input_reconstruction.zip": 4,
+    "DS17_weis_label_diagnostics_and_consistency.zip": 4,
+    "DS18_weis_operational_and_rebatch_sensitivity.zip": 5,
+    "DS19_r12_protocol_and_regression.zip": 4
+  },
+  "generated_utc": "2026-12-29T01:54:42.954655+00:00"
+}

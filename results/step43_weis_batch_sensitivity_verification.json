@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "protocol_id": "r12_reviewer_revision_v1",
+  "primary_regression_matches_r11": true,
+  "full64_rebatch_is_true_rebatch_reinject_redecide": true,
+  "n_variants_including_label_consistency": 8,
+  "variants": [
+    "batch32",
+    "batch96",
+    "full64_rebatch",
+    "label_consistency_raw_oof_exact",
+    "origin_offset32",
+    "primary_terminal_partial",
+    "reverse_station_within_date",
+    "within_1d_single_lake"
+  ],
+  "claim_boundary": "Reviewer-driven descriptive sensitivity on constructed WEIS streams. No threshold tuning, independent-deployment pseudoreplication or new safety guarantee."
+}

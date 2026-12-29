@@ -1,0 +1,68 @@
+{
+  "protocol_id": "r11_weis_sentinel2_external_v1",
+  "generated_utc": "2026-12-29T00:35:20.980558+00:00",
+  "candidate_sha256": "487a4bd9b8281b5feb22a1bf0abf20c32de5ec59dbdb81a1556939f25fc1edbd",
+  "n_candidates": 1904,
+  "n_assigned": 1880,
+  "n_no_scene": 24,
+  "n_windows": 1880,
+  "n_primary": 1758,
+  "n_same_day": 362,
+  "n_within_1d": 909,
+  "n_within_3d": 1758,
+  "n_full_gate_candidates": 3,
+  "full_gate_lake_ids": [
+    14744,
+    14788,
+    14822
+  ],
+  "lake_coverage": [
+    {
+      "Hylak_id": 14729,
+      "n": 258,
+      "stations": 3,
+      "same_day": 39,
+      "full_batches": 4,
+      "full_gate_candidate": false
+    },
+    {
+      "Hylak_id": 14744,
+      "n": 813,
+      "stations": 5,
+      "same_day": 163,
+      "full_batches": 12,
+      "full_gate_candidate": true
+    },
+    {
+      "Hylak_id": 14788,
+      "n": 326,
+      "stations": 3,
+      "same_day": 80,
+      "full_batches": 5,
+      "full_gate_candidate": true
+    },
+    {
+      "Hylak_id": 14822,
+      "n": 361,
+      "stations": 6,
+      "same_day": 80,
+      "full_batches": 5,
+      "full_gate_candidate": true
+    }
+  ],
+  "radiometry_scenes_verified": 792,
+  "radiometry_scenes_total": 792,
+  "radiometry_xml_records": 1880,
+  "radiometry_fallback_records": 0,
+  "radiometry_xml_records_primary": 1758,
+  "radiometry_fallback_records_primary": 0,
+  "radiometry_verified_baselines": {
+    "2.12": 420,
+    "3.0": 79,
+    "4.0": 89,
+    "5.09": 37,
+    "5.1": 117,
+    "5.11": 50
+  },
+  "model_outcomes_analyzed": false
+}

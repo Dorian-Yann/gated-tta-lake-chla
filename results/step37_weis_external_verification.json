@@ -1,0 +1,111 @@
+{
+  "protocol_id": "r11_weis_sentinel2_external_v1",
+  "zero_transfer_tracks": {
+    "same_day": {
+      "n_samples": 362,
+      "n_lakes": 4,
+      "cluster_interval": {
+        "n_lakes": 4,
+        "n_boot": 2000,
+        "frozen_rmse_ci95": [
+          0.46525366242215493,
+          0.6865457686431405
+        ],
+        "adabn_rmse_ci95": [
+          0.4530815968494436,
+          0.6386415121896267
+        ],
+        "delta_adabn_minus_frozen_ci95": [
+          -0.047904256453513816,
+          -0.014581533301170735
+        ],
+        "interval_unit": "whole_waterbody_cluster_bootstrap_all_seeds_paired"
+      }
+    },
+    "within_1d": {
+      "n_samples": 909,
+      "n_lakes": 4,
+      "cluster_interval": {
+        "n_lakes": 4,
+        "n_boot": 2000,
+        "frozen_rmse_ci95": [
+          0.4418692495810129,
+          0.683885257962221
+        ],
+        "adabn_rmse_ci95": [
+          0.4420481770740402,
+          0.6477563978210265
+        ],
+        "delta_adabn_minus_frozen_ci95": [
+          -0.0342967121663148,
+          0.002975954572914108
+        ],
+        "interval_unit": "whole_waterbody_cluster_bootstrap_all_seeds_paired"
+      }
+    },
+    "within_3d": {
+      "n_samples": 1758,
+      "n_lakes": 4,
+      "cluster_interval": {
+        "n_lakes": 4,
+        "n_boot": 2000,
+        "frozen_rmse_ci95": [
+          0.45574106139693205,
+          0.6578584287117983
+        ],
+        "adabn_rmse_ci95": [
+          0.45741260807014406,
+          0.6085281912195954
+        ],
+        "delta_adabn_minus_frozen_ci95": [
+          -0.04441279164930345,
+          0.0010779150461678322
+        ],
+        "interval_unit": "whole_waterbody_cluster_bootstrap_all_seeds_paired"
+      }
+    }
+  },
+  "fixed_threshold_gate_evaluated": true,
+  "n_full_gate_segments": 3,
+  "gate_lake_ids": [
+    14744,
+    14788,
+    14822
+  ],
+  "gate_cluster_interval": {
+    "n_lakes": 3,
+    "n_boot": 2000,
+    "interval_unit": "whole_lake_cluster_bootstrap_all_seeds_paired",
+    "rmse_frozen_ci95": [
+      0.4933698620291624,
+      0.7091865941139305
+    ],
+    "rmse_uncond_ci95": [
+      0.514223545480077,
+      0.7494272844961665
+    ],
+    "rmse_gated_ci95": [
+      0.4915974055449152,
+      0.7091803320511099
+    ],
+    "delta_uncond_minus_frozen_ci95": [
+      0.01947532065685087,
+      0.04024069038223599
+    ],
+    "delta_gated_minus_uncond_ci95": [
+      -0.040246952445056605,
+      -0.01727357001268859
+    ],
+    "delta_gated_minus_frozen_ci95": [
+      -0.0017724564842471757,
+      0.0022017506441622814
+    ]
+  },
+  "external_recalibration_evaluated": false,
+  "same_day_fixed_gate_evaluated": false,
+  "reason_recalibration_not_evaluated": "Only three full lakes; no additional independent calibration lake",
+  "within_lake_label_results_are_independent_external_validation": false,
+  "reject_behavior": "frozen prediction fallback; rejected clean batches remain in paired scoring",
+  "gate_interval_estimand": "mean over seeds of clean-sample-weighted RMSE after whole-lake resampling",
+  "claim_boundary": "Three-lake fixed-threshold +/-3-day pilot; not AquaCorr or global validation"
+}

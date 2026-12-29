@@ -1,0 +1,20 @@
+{
+  "scope": "country/lake assignment and deduplication only; no model outcomes",
+  "variant": "recommended_all_methods",
+  "input_rows": 2814,
+  "input_sites": 790,
+  "country_unassigned": 0,
+  "lake_unassigned": 1972,
+  "us_rows": 2814,
+  "dedup_rows_all_countries_and_lakes": 2097,
+  "non_us_named_lake_rows": 0,
+  "non_us_named_lakes": 0,
+  "non_us_sites": 0,
+  "duplicate_rows_collapsed_or_dropped": 717,
+  "lakes_with_at_least_64_samples": 0,
+  "lakes_with_at_least_320_samples": 0,
+  "sources": {},
+  "sensor_counts": {},
+  "country_counts": {},
+  "note": "Only points inside Natural Earth 10m lake polygons count as named whole-lake evidence"
+}

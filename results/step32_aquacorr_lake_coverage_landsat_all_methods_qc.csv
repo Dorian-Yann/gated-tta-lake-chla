@@ -1,0 +1,5 @@
+lake_id,lake_name,country,n,sites,first,last,n_full_batches
+NE10M_1230,Lago Rincón del Bonete,Uruguay,5,4,2015-03-18,2022-09-05,0
+NE10M_1226,Lake Hume,New Zealand,4,4,2017-04-28,2018-03-06,0
+NE10M_1340,Lake Monowai,New Zealand,2,2,2020-02-06,2020-02-06,0
+NE10M_1330,Lake Te Anau,New Zealand,1,1,2020-02-06,2020-02-06,0

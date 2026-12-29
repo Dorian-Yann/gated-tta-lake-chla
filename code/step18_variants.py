@@ -39,7 +39,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import step2_nn_tta as s2  # noqa: E402
 from step3_gate import (adabn_batch, batch_fd, conformal_calibrate,  # noqa: E402
-                        corrupt_bands, gain_correct, rmse, viol_score,
+                        corrupt_bands, corrupt_bands_raw, gain_correct, rmse, viol_score,
                         BATCH, TAU_C, KAPPA, HARM_DELTA)
 from step4_protocol import buffered_val_split, haversine_km  # noqa: E402
 
@@ -228,7 +228,8 @@ def calibrate_bs64(model, scaler, Xv, Bv, z_src_sub, rng, n_boot=200):
 
 
 # ------------------------- 主流程 -------------------------
-def run_variant(variant, configs, scen_filter=None, seeds=None, dump=False):
+def run_variant(variant, configs, scen_filter=None, seeds=None, dump=False, out_tag=None,
+                augment_mode="sample_independent"):
     seeds = seeds or SEEDS
     scenarios, coord = load_data(variant if variant not in
                                  ("causal", "calib_bs64", "dump") else "baseline")
@@ -243,7 +244,6 @@ def run_variant(variant, configs, scen_filter=None, seeds=None, dump=False):
     batch_rows, run_rows, sample_rows = [], [], []
     for sc, (Xs, ys, Xt, yt, sites_s, bands_s, bands_t, sites_t, dates_t) in scenarios.items():
         slat, slon = coord["lat"], coord["lon"]
-        med_s = np.median(bands_s, axis=0)
         for seed in seeds:
             ts = time.time()
             Xs_use, ys_use, sites_use, bands_use = Xs, ys, sites_s, bands_s
@@ -288,8 +288,12 @@ def run_variant(variant, configs, scen_filter=None, seeds=None, dump=False):
             keep = ~np.isin(sites_use, list(drop_sites))
             Xs_k, ys_k, sites_k, bands_k = (Xs_use[keep], ys_use[keep],
                                             sites_use[keep], bands_use[keep])
+            # 增益解释的源参照必须与最终空间过滤及缓冲后的校准样本一致。
+            # 不得在 site_blocked / src_sizematched / 10-km 过滤前预计算。
+            med_s = np.median(bands_k, axis=0)
             model, scaler, n_ep = s2.train_source(Xs_k, ys_k, sites_k, seed, bands_k,
-                                                  forced_val_sites=val_sites)
+                                                  forced_val_sites=val_sites,
+                                                  augment_mode=augment_mode)
             is_val = np.isin(sites_k, list(val_sites))
             z_src = s2.latent(model, Xs_k, scaler)
             if len(z_src) > 2000:
@@ -315,13 +319,16 @@ def run_variant(variant, configs, scen_filter=None, seeds=None, dump=False):
                 # 用于在 step10 的「全部 post-t0 目标样本」口径下给出可比的门控臂。
                 corrupt_flag[:] = False
 
-            # 预生成污染批特征（与 step4 相同的 RNG 消耗顺序）
-            Xb_list = []
+            # 预生成污染批特征及其对应的原始波段（与 step4 相同的 RNG 消耗顺序）
+            Xb_list, Bcorr_list = [], []
             for bi, idx in enumerate(bidx):
                 Xb = Xt[idx]
+                Bcorr = bands_t[idx]
                 if corrupt_flag[bi]:
-                    Xb = corrupt_bands(bands_t[idx], rng)
+                    Bcorr, _ = corrupt_bands_raw(Bcorr, rng)
+                    Xb = s2.feats(Bcorr[:, 0], Bcorr[:, 1], Bcorr[:, 2], Bcorr[:, 3])
                 Xb_list.append(Xb)
+                Bcorr_list.append(Bcorr)
 
             for cfg in configs:
                 ex_name = cfg.get("executor", executor_default)
@@ -334,7 +341,7 @@ def run_variant(variant, configs, scen_filter=None, seeds=None, dump=False):
                     p_ad = ex(model, Xb, scaler)
                     fd0 = batch_fd(model, scaler, Xb, z_src)
                     gr_b = (fd0 - batch_fd(model, scaler,
-                                           gain_correct(bands_t[idx], med_s), z_src)) / max(fd0, 1e-6)
+                                           gain_correct(Bcorr_list[bi], med_s), z_src)) / max(fd0, 1e-6)
                     cache[bi] = (p_fr, p_ad, fd0, gr_b)
                     if dump and cfg.get("name", ex_name) == "adabn":
                         # 污染批另存「未污染输入」下的预测：用于与 step10 实践替代方案
@@ -459,7 +466,7 @@ def run_variant(variant, configs, scen_filter=None, seeds=None, dump=False):
                       f"{r['harm_rate_gated']:.1%} adp={r['n_adapt']} rej={r['n_reject']}",
                       flush=True)
 
-    tag = variant if not scen_filter else f"{variant}_" + "_".join(scen_filter).replace("->", "")
+    tag = out_tag or (variant if not scen_filter else f"{variant}_" + "_".join(scen_filter).replace("->", ""))
     tag = tag.replace(":", "_")
     bdf_all = pd.DataFrame(batch_rows)
     rdf = pd.DataFrame(run_rows)
@@ -493,6 +500,7 @@ def main():
     ap.add_argument("--scen", default="")
     ap.add_argument("--seeds", default="")
     ap.add_argument("--dump", action="store_true")
+    ap.add_argument("--out-tag", default="")
     a = ap.parse_args()
     sys.stdout.reconfigure(line_buffering=True)
     t0 = time.time()
@@ -522,7 +530,8 @@ def main():
     else:
         configs = [{"name": "adabn", "executor": "adabn"}]
 
-    rdf, bdf = run_variant(a.variant, configs, scen or None, seeds or None, a.dump)
+    rdf, bdf = run_variant(a.variant, configs, scen or None, seeds or None, a.dump,
+                           out_tag=a.out_tag or None)
     if a.variant in ("baseline", "dump", "core") and not scen and not seeds:
         base = rdf[rdf["config"] == "adabn"]
         verify_vs_step4(base)

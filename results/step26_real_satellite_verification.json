@@ -1,0 +1,63 @@
+{
+  "protocol_id": "r10_china18_real_sentinel2_v1",
+  "source_scenario": "L8->S2",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tracks": {
+    "primary": {
+      "n_samples": 111,
+      "n_waterbodies": 8,
+      "n_lake_days": 10,
+      "cluster_interval": {
+        "n_lakes": 8,
+        "n_boot": 2000,
+        "frozen_rmse_ci95": [
+          0.3221322844534355,
+          0.7406697809863896
+        ],
+        "adabn_rmse_ci95": [
+          0.421132320143649,
+          0.7130508614035774
+        ],
+        "delta_adabn_minus_frozen_ci95": [
+          -0.09408732580385827,
+          0.18040645325798146
+        ],
+        "interval_unit": "whole_waterbody_cluster_bootstrap_all_seeds_paired"
+      }
+    },
+    "sensitivity": {
+      "n_samples": 111,
+      "n_waterbodies": 8,
+      "n_lake_days": 10,
+      "cluster_interval": {
+        "n_lakes": 8,
+        "n_boot": 2000,
+        "frozen_rmse_ci95": [
+          0.3221322844534355,
+          0.7406697809863896
+        ],
+        "adabn_rmse_ci95": [
+          0.421132320143649,
+          0.7130508614035774
+        ],
+        "delta_adabn_minus_frozen_ci95": [
+          -0.09408732580385827,
+          0.18040645325798146
+        ],
+        "interval_unit": "whole_waterbody_cluster_bootstrap_all_seeds_paired"
+      }
+    }
+  },
+  "gate_evaluated": false,
+  "gate_exclusion_reason": "No QC-passing whole-lake archive can supply five chronological 64-sample batches.",
+  "within_lake_label_results_are_independent_external_validation": false,
+  "target_ridge": "Ridge(alpha=1.0), source-fitted feature preprocessing, first k chronological samples per lake",
+  "harm_delta_log10": 0.02,
+  "legacy_files_overwritten": false
+}

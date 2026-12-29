@@ -1,0 +1,22 @@
+{
+  "n_samples_per_seed": 111,
+  "n_waterbodies": 8,
+  "n_seeds": 5,
+  "primary_sensitivity_prediction_max_abs_diff": 0.0,
+  "summary_reconciliation_abs_differences": {
+    "frozen_pooled_max_abs_diff": 1.2531516935254672e-09,
+    "adabn_pooled_max_abs_diff": 2.9711744176097454e-10,
+    "frozen_macro_max_abs_diff": 1.9045454102695203e-10,
+    "adabn_macro_max_abs_diff": 8.227385439596446e-11
+  },
+  "pooled_delta_mean": 0.01125143486547211,
+  "pooled_delta_sd": 0.03530634912937435,
+  "pooled_harmful_seeds": 2,
+  "macro_delta_mean": 0.07248668724088013,
+  "macro_delta_sd": 0.023096995594284426,
+  "macro_harmful_seeds": 5,
+  "lakes_with_positive_mean_delta": 6,
+  "lakes_with_negative_mean_delta": 2,
+  "gate_evaluated": false,
+  "interpretation_boundary": "descriptive eight-lake real-matchup pilot; cluster intervals cross zero"
+}

@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "real_matchup": {
+    "samples": 111,
+    "lakes": 8,
+    "scenes": 13,
+    "prediction_rows": 1110
+  },
+  "headline_results": {
+    "pooled_delta_mean": 0.01125143486547211,
+    "macro_delta_mean": 0.07248668724088013,
+    "pooled_harmful_seeds": 2,
+    "macro_harmful_seeds": 5,
+    "gate_evaluated": false,
+    "aquacorr_primary_validation_completed": false
+  },
+  "manuscript": {
+    "main_pages": 43,
+    "supplement_pages": 5,
+    "abstract_words_pdf_subject": 200,
+    "cover_letter_words": 395
+  },
+  "archives": {
+    "water_main_package.zip": {
+      "entries": 24,
+      "bytes": 4373687,
+      "sha256": "3effb7c689d883d2c2e402a17bdf5602d46a272196feeb5b9ad419b81a7fd2b0"
+    },
+    "water_supplementary_files.zip": {
+      "entries": 10,
+      "bytes": 664604,
+      "sha256": "e126175585478e480420dc9fd5362df3a84ba60c3e8a56002c8079462b31f3bc"
+    }
+  },
+  "main_package_source_hashes_match": true,
+  "supplement_log_has_overfull_hbox": false,
+  "external_boundary": "Real same-day China-18 pilot only; not AquaCorr and not external gate validation"
+}

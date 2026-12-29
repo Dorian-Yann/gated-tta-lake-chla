@@ -1,0 +1,64 @@
+{
+  "protocol_id": "r11_weis_sentinel2_external_v1",
+  "date_utc": "2026-12-28",
+  "status": "fixed_before_satellite_or_model_outcome_analysis",
+  "scope": "Independent South Korea WEIS/HydroLAKES external evaluation using actual Sentinel-2 L2A observations; this is not AquaCorr primary validation",
+  "data_roles": {
+    "source_training": "Existing US archive only; WEIS labels are never used to train the source carrier",
+    "ground_truth": "raw_water_quality_measurements.itemCloa from the public WEIS-derived raw table; oof y_true is only a diagnostic comparison and is never substituted when different",
+    "coordinates": "paper1_dataset_v1/nodes.csv curated station coordinates",
+    "lake_assignment": "hydrolakes_station_match.csv Hylak_id",
+    "satellite_date": "matchup_aerosol_flags.hls_date; delta_days = sampling date minus satellite overpass date",
+    "model_derived_chlorophyll_products": "forbidden as ground truth"
+  },
+  "candidate_selection": {
+    "rule": "rank HydroLAKES lakes by unique observation-date coverage before any model outcome; top four retained for the pilot",
+    "selected_lakes": [14788, 14744, 14729, 14822],
+    "selected_observations": 1904,
+    "same_day_observations": 375,
+    "within_1_day_observations": 976,
+    "within_3_day_observations": 1904
+  },
+  "satellite": {
+    "collection": "sentinel-2-l2a",
+    "catalog": "Microsoft Planetary Computer STAC",
+    "scene_rule": "geometry contains station coordinate and scene date equals hls_date; choose lowest scene cloud cover then lexical item id",
+    "bands": ["B02", "B03", "B04", "B08", "SCL"],
+    "nir": "B08, not B8A; the pre-existing main B08 carrier is used",
+    "window": "5x5 cells at 10 m in the scene CRS, centered on station coordinate, nearest resampling, 50 m square",
+    "radiometry": "(DN + BOA_ADD_OFFSET) / 10000 using scene product XML when retrievable; processing-baseline rule is only a fallback"
+  },
+  "quality_control": {
+    "labels": "0.01 to 700 micrograms/L",
+    "coordinates": "valid WGS84 and assigned HydroLAKES lake polygon",
+    "duplicates": "one observation per station and date; no same-day multi-sensor pseudo-replication",
+    "primary": "all 25 SCL cells equal water class 6 and all 25 extraction-mask cells equal 255",
+    "physical_reflectance": "finite and between -0.05 and 1.5",
+    "same_day_subset": "delta_days = 0",
+    "within_1_day_subset": "abs(delta_days) <= 1",
+    "within_3_day_subset": "abs(delta_days) <= 3"
+  },
+  "evaluation_tracks": {
+    "zero_transfer": "frozen and unconditional offline AdaBN, five fixed seeds, pooled and macro-lake RMSE with whole-lake cluster intervals",
+    "fixed_threshold_pm3d": {
+      "enabled": true,
+      "full_segments": {"14788": 373, "14744": 861, "14822": 379},
+      "batch_size": 64,
+      "ordering": "chronological by hls_date then station id",
+      "burn_in": "minimum five batches before any adaptation",
+      "thresholds": "original US source calibration and adopted movement-coherence/gain-ratio thresholds; no WEIS labels used to select thresholds",
+      "claim": "descriptive three-lake fixed-threshold external pilot under a +/-3-day matchup window; not a same-day or global guarantee"
+    },
+    "external_recalibration": {
+      "enabled": false,
+      "reason": "Only three lakes satisfy the full five-batch deployment requirement, so no additional full lake is available for an independent calibration/evaluation split"
+    },
+    "local_label_baselines": "within-lake earliest 0 to 3 labels for frozen/AdaBN bias and same-budget ridge; explicitly not independent whole-lake validation"
+  },
+  "decision_rules": {
+    "gate_evaluation": "report only the three preregistered full lakes and all eligible batches; no post-hoc lake selection by result",
+    "pilot_only": "any result based on fewer than three full independent segments or on same-day data alone",
+    "stop": "no improvement over frozen/simple baselines, new harmful trusted cases, or unsupported sample/traceability claims",
+    "claim_boundary": "WEIS external evidence cannot be called AquaCorr validation, same-day validation, or external recalibration validation"
+  }
+}

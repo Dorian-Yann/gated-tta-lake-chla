@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "protocol_id": "r12_reviewer_revision_v1",
+  "zero_transfer_rows": 15145,
+  "max_prediction_differences": [
+    0.0,
+    0.0
+  ],
+  "max_label_difference": 0.0,
+  "gate_rows": 125,
+  "decision_changes": 0,
+  "harm_changes": 0,
+  "max_gated_rmse_difference": 0.0,
+  "gain_ratio_changed_rows": 15,
+  "gain_ratio_changes_only_corrupt": true,
+  "step37_step38_interval_differences": {
+    "delta_uncond_minus_frozen_ci95": 0.0,
+    "delta_gated_minus_uncond_ci95": 0.0,
+    "delta_gated_minus_frozen_ci95": 0.0
+  },
+  "candidate_labels_below_0_1": 0,
+  "actual_corrupted_batches": 15,
+  "total_batches": 125,
+  "realized_corruption_fraction": 0.12,
+  "interpretation": "Deterministic implementation fixes preserve every frozen prediction, decision and harm result. Step37 and step38 now implement the same RMSE estimand."
+}

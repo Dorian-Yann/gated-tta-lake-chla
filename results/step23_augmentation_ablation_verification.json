@@ -1,0 +1,14 @@
+{
+  "modes": [
+    "none",
+    "sample_independent",
+    "batch_shared"
+  ],
+  "scenarios": [
+    "L8->S2",
+    "S2->L8"
+  ],
+  "n_summary_rows": 6,
+  "runtime_minutes": 3.9237263202667236,
+  "legacy_files_overwritten": false
+}

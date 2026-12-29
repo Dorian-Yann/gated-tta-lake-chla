@@ -1,0 +1,88 @@
+{
+  "protocol_id": "r9_external_validation_v1",
+  "date_utc": "2026-12-28",
+  "status": "pre_registered_before_external_outcome_analysis",
+  "scope": {
+    "stage_a": "Repair statistical and protocol implementations before external evaluation",
+    "stage_b": "GLORIA, China-18-lake and Poland-28-waterbody pilots",
+    "stage_c": "AquaCorr non-US primary external validation"
+  },
+  "roles": {
+    "current_us_archive": "source training and legacy descriptive results only",
+    "external_calibration": "threshold and operating-point derivation only",
+    "external_evaluation": "one-time final evaluation only",
+    "model_derived_chl_products": "never accepted as independent ground truth"
+  },
+  "mandatory_qc": {
+    "target": "lake_or_reservoir chlorophyll-a with coincident satellite observation",
+    "preferred_label": "extraction_or_laboratory_method",
+    "aqua_corr": [
+      "passed_qc",
+      "recommended_source_flag",
+      "coord_centroid_equals_0",
+      "valid_coordinates_and_dates",
+      "same_calendar_day_matchup"
+    ],
+    "gloria": [
+      "chla_present",
+      "rrs_present",
+      "flagged_equals_0",
+      "valid_coordinates_and_dates",
+      "method_unit_and_extreme_value_review"
+    ],
+    "spectral": "No SWIR extrapolation from GLORIA. Sensor-equivalent bands require documented RSR convolution.",
+    "deduplication": "Remove current-archive and cross-archive duplicates by source identifiers, coordinates and dates before splitting."
+  },
+  "splitting": {
+    "unit": "whole_waterbody",
+    "spatial_buffer_km": 10,
+    "external_calibration_fraction": 0.5,
+    "external_evaluation_fraction": 0.5,
+    "allocation": "deterministic hash within country_or_region before outcome inspection",
+    "row_random_split_forbidden": true,
+    "no_site_overlap_between_calibration_and_evaluation": true
+  },
+  "deployment": {
+    "batch_size": 64,
+    "minimum_batches_per_segment": 5,
+    "ordering": "chronological",
+    "tracks": [
+      "fixed_threshold_zero_transfer",
+      "external_calibration_only_rederivation"
+    ],
+    "burn_in_rule_for_replay": "minimum_five_batches_uniformly_applied",
+    "harm_delta_log10": 0.02
+  },
+  "comparators": [
+    "frozen",
+    "unconditional_adaptation",
+    "current_two_signal_gate",
+    "predictive_uncertainty",
+    "input_drift",
+    "local_bias_recalibration_k_0_1_2_3",
+    "supervised_target_model_same_label_budget"
+  ],
+  "metrics": [
+    "frozen_and_adapted_rmse",
+    "harmful_batch_rate",
+    "harmful_trusted_segment_rate",
+    "covered_fraction",
+    "retained_beneficial_gain",
+    "label_budget",
+    "whole_waterbody_cluster_interval"
+  ],
+  "decision_rules": {
+    "sufficiency": "At least three independent evaluation segments and both beneficial and harmful adaptation cases are required for anything beyond a pilot statement",
+    "continue": "At least 50 percent relative reduction in harmful batches versus unconditional adaptation and at least 50 percent retained beneficial gain on external evaluation",
+    "revise": "Safety improvement exists but the benefit or coverage requirement fails",
+    "stop": "No improvement over simple label-free baselines, new harmful trusted segments appear, or the frozen carrier is the only defensible result",
+    "small_data": "Poland and other datasets unable to support the batch and segment design are restricted to frozen, unconditional and local-label-baseline pilots",
+    "multiple_comparisons": "Report all scenarios without selecting the best-looking region after inspection"
+  },
+  "claim_language": {
+    "fixed_gate_success": "external fixed-threshold transfer under the tested archive and executor",
+    "recalibration_success_only": "recalibrated audit workflow, not a universally portable fixed gate",
+    "any_failure": "conditional single-archive evidence only",
+    "confidence_intervals": "whole-waterbody clustered intervals only; no iid Clopper-Pearson safety claim"
+  }
+}

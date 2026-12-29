@@ -191,10 +191,12 @@ plt.close(fig)
 # =====================================================================
 # Fig 4：无门适应符号反转（step2 MDN 载体 + step15 RF 载体）
 # =====================================================================
-s2 = pd.read_csv(RES / "step2_nn_tta_summary.csv")       # n_harmful_sig
-s15 = pd.read_csv(RES / "step15_tta_reversal.csv")
-r2runs = pd.read_csv(RES / "step2_nn_tta_runs.csv")        # 逐种子 ΔR²（min/max）
-r15runs = pd.read_csv(RES / "step15_tta_runs.csv")
+sig_summary = pd.read_csv(RES / "step22_significance_summary.csv")
+sig_runs = pd.read_csv(RES / "step22_significance_runs.csv")
+s2 = sig_summary[sig_summary["carrier"] == "MDN"].copy()
+s15 = sig_summary[sig_summary["carrier"] == "RF"].copy()
+r2runs = sig_runs[sig_runs["carrier"] == "MDN"].copy()
+r15runs = sig_runs[sig_runs["carrier"] == "RF"].copy()
 scen = ["L8->S2", "S2->L8", "MN+WI->FL", "FL->MN+WI"]
 meth_a = [("adabn", "AdaBN", ANQI[0]), ("coral", "CORAL", RED),
           ("tent", "Tent", ORANGE), ("srtta", "SR-TTA (frozen enc.)", GRAY),
@@ -212,13 +214,14 @@ for ax, summ, runs, meths, ttl in (
         mus, los, his, sigs = [], [], [], []
         for sc in scen:
             g = summ[(summ["scenario"] == sc) & (summ["method"] == key)]
-            rr = runs[(runs["scenario"] == sc) & (runs["method"] == key)]["delta_r2"]
+            rr = runs[(runs["scenario"] == sc) & (runs["method"] == key)]
             assert len(g) == 1 and len(rr) == 5, f"{sc}/{key}: {len(g)}/{len(rr)}"
             mu = float(g["mean_delta_r2"].iloc[0])
             mus.append(mu)
-            los.append(mu - float(rr.min()))
-            his.append(float(rr.max()) - mu)
-            sigs.append(int(g["n_harmful_sig"].iloc[0]))
+            los.append(mu - float(rr["delta_r2"].min()))
+            his.append(float(rr["delta_r2"].max()) - mu)
+            # 与图注一致：同源逐样本误差的有害单侧 Wilcoxon p<0.05，不叠加效应量门槛。
+            sigs.append(int(g["n_one_sided"].iloc[0]))
         ax.bar(xs + (j - (len(meths) - 1) / 2) * w, mus, w * 0.92, color=c, label=lab,
                yerr=[los, his], capsize=1.5, error_kw=dict(lw=0.7))
         for xi, (mu, lo, sg) in enumerate(zip(mus, los, sigs)):
@@ -257,7 +260,7 @@ assert per_tau.shape[0] == 7
 fig, axes = plt.subplots(1, 2, figsize=(TEXTWIDTH_IN, 2.2))
 axes[0].bar(per_tau["tau_c"].astype(str), per_tau["harm"] * 100, 0.55, color=RED)
 axes[0].set_ylim(0, 3)
-axes[0].axvline(2.5, color="k", ls="--", lw=0.9)
+axes[0].axvline(3, color="k", ls="--", lw=0.9)
 axes[0].text(2.62, 2.6, "degrades at τ_c ≥ 0.75", fontsize=6, color="k")
 for i, v in enumerate(per_tau["harm"] * 100):
     if v > 0:
@@ -268,7 +271,7 @@ axes[0].set_title("Harm rate vs. threshold")
 panel_letter(axes[0], "a")
 axes[1].bar(per_tau["tau_c"].astype(str), per_tau["trusted"], 0.55, color=ANQI[2])
 axes[1].set_ylim(0, 8)
-axes[1].axvline(2.5, color="k", ls="--", lw=0.9)
+axes[1].axvline(3, color="k", ls="--", lw=0.9)
 axes[1].annotate("adopted τ_c = 0.65", xy=(3, 4.15), xytext=(3.8, 6.3),
                  fontsize=6, color=GREEN,
                  arrowprops=dict(arrowstyle="->", color=GREEN, lw=0.9))

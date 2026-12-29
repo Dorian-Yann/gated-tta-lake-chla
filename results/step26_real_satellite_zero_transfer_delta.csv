@@ -1,0 +1,3 @@
+qc_track,delta_mean,delta_sd,n_harmful_seeds,protocol,k,method
+primary,0.011251435821506294,0.035306349694643094,2,zero_transfer,0,adabn
+sensitivity,0.011251435821506294,0.035306349694643094,2,zero_transfer,0,adabn
