@@ -1,8 +1,9 @@
 # U.S. matchup tables and original companion-package provenance
 
-This file preserves the provenance of the included U.S. Landsat-8 and
-Sentinel-2 matchup tables. For the Chinese, GLORIA, AquaCorr, WEIS and actual
-Sentinel-2 external stages added in R9-R13, see `EXTERNAL_DATA.md`. The `src/`
+This file preserves the provenance of the included U.S. mixed-Landsat (LC08,
+LC09 and LE07) and Sentinel-2 matchup tables. For the Chinese, GLORIA, AquaCorr,
+WEIS and actual Sentinel-2 external stages added in R9-R20, see
+`EXTERNAL_DATA.md`. The `src/`
 and `out/` paths quoted in the original companion-package instructions below
 refer to that upstream package; this repository's current pipeline is under
 `../code/` and `../results/`.
@@ -17,7 +18,7 @@ it is obtained from public archives by the scripts below.
 
 | Path | Description |
 |---|---|
-| `data/matchups_all.csv` | 4,920 Landsat 8/9 matchups (site, date, in-situ Chl-a, reflectance, indices) |
+| `data/matchups_all.csv` | 4,920 Landsat matchups (LC08, LC09 and LE07; site, date, in-situ Chl-a, reflectance, indices) |
 | `data/s2_matchups.csv` | 2,219 Sentinel-2 matchups for the same site-dates |
 | `data/mn_only.csv` | Minnesota-only Landsat subset used for the early check |
 | `src/*.py` | Analysis code, numbered in execution order |
@@ -32,7 +33,7 @@ impoundment sites in Minnesota, Wisconsin and Florida, 2020-2024, restricted to
 May-October, units of µg L⁻¹ or mg m⁻³, aggregated to site-date medians. Read et
 al. (2017), https://doi.org/10.1002/2016WR019993.
 
-**Landsat.** Landsat 8/9 Collection 2 Level-2 surface reflectance and QA_PIXEL
+**Landsat.** Landsat Collection 2 Level-2 LC08, LC09 and LE07 surface reflectance and QA_PIXEL
 via the Microsoft Planetary Computer STAC API. Samples within one day of the
 in-situ date; 5 x 5 pixel window; pixels flagged as fill, cloud, cloud shadow,
 cirrus or snow removed; median of water pixels retained.

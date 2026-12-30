@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "weis_clean_events": 110,
+  "weis_rejected_events": 2,
+  "weis_paired_common_covered_events": 108,
+  "weis_adapt_by_lake": {
+    "14744": 12,
+    "14788": 1,
+    "14822": 2
+  },
+  "weis_harmful_adapt_by_lake": {
+    "14744": 1,
+    "14788": 0,
+    "14822": 1
+  },
+  "adapted_prediction_log10_min": -0.1171688437461853,
+  "adapted_prediction_log10_max": 2.3311150074005127,
+  "adapted_prediction_ugL_min": 0.7635388794407165,
+  "adapted_prediction_ugL_max": 214.34581443937736,
+  "guardrail_log10_bounds": [
+    -2.0,
+    2.845098040014257
+  ],
+  "guardrail_ugL_bounds": [
+    0.01,
+    700.0
+  ],
+  "guardrail_violations_below": 0,
+  "guardrail_violations_above": 0,
+  "joint_zero_harm_nonempty_cells": 51,
+  "joint_zero_harm_retained_pct_min": 0.8371189565498955,
+  "joint_zero_harm_retained_pct_max": 44.73794316385088,
+  "sd_convention": "sample standard deviation across five seeds, ddof=1"
+}

@@ -4,7 +4,7 @@
 
 Code, result tables and derived data for reproducing the experiments in
 **"Protocol-Conditional Auditing of Test-Time Adaptation for Lake
-Chlorophyll-a Retrieval with a Three-State Gate"** (R13).
+Chlorophyll-a Retrieval with a Three-State Gate"** (R20).
 
 The study evaluates when test-time adaptation of a chlorophyll-a retrieval
 model becomes worse than frozen prediction. The three-state gate audits each
@@ -15,13 +15,13 @@ protocol-conditional audit, not a portable zero-harm guarantee.
 ## Contents
 
 ```
-code/                    64 Python scripts and four preregistered protocols
+code/                    67 Python scripts and five analysis/delivery protocols
 data/
   README.md              provenance of the U.S. matchup tables
   EXTERNAL_DATA.md       official sources and roles of external archives
   LICENSE-DATA.txt       CC BY 4.0 licence for the derived U.S. tables
-  data/                  Landsat-8 and Sentinel-2 U.S. matchup tables
-  r13_derived_data.zip   DS1-DS19 derived evidence only; no manuscript files
+  data/                  Mixed-Landsat (LC08/LC09/LE07) and Sentinel-2 U.S. matchup tables
+  r20_derived_data.zip   DS1-DS19 derived evidence only; no manuscript files
 results/                 CSV/JSON evidence tables and verification records
   mdpi/                  manuscript figures
 ```
@@ -29,9 +29,11 @@ results/                 CSV/JSON evidence tables and verification records
 This repository intentionally contains **no manuscript source, manuscript PDF,
 supplement PDF, cover letter, review report or submission package**.
 
-The final delivery verification is
-`results/step47_r13_delivery_verification.json` (`status = passed`). R13 is a
-writing-only restructuring of R12; it does not change experimental results.
+The current revision verification is
+`results/step51_r20_revision_verification.json` (`status = passed`). R20 fixes
+the WEIS paired-covered denominator and records source-backed reviewer
+corrections while preserving the main experimental pipeline and headline harm
+results. The R20 analysis protocol is `code/r20_revision_protocol.json`.
 
 ## Environment
 
@@ -73,6 +75,7 @@ without retraining earlier models.
 | AquaCorr feasibility audit | `step30_*.py`, `step31_*.py`, `step32_*.py`, `step34_*.py` | Coverage and non-U.S. feasibility limits |
 | Korean WEIS external pilot | `step35_*.py`, `step36_*.py`, `step37_*.py`, `step38_*.py` | Real matchups, chronological gate and reconciliation |
 | R12 input, label and batch checks | `step42_*.py`, `step43_*.py`, `step44_*.py` | Full-window reconstruction, rebuilt batches and common estimands |
+| R20 reviewer corrections | `step50_r20_revision_anchors.py`, `step51_r20_revision_verification.py`, `step52_r20_package_sync.py` | Corrected WEIS support, lake sensitivity, sample SD, guardrail and delivery checks |
 | Manuscript figures | `mdpi_figures.py`, `fig1_schematic.py` | Publication figures |
 
 Auxiliary figure and layout scripts are retained under `code/`. Delivery-only
@@ -83,7 +86,7 @@ steps; their final verification records are included under `results/`.
 
 The Chinese, GLORIA, AquaCorr and Korean WEIS archives have different data
 roles and licences. See `data/EXTERNAL_DATA.md` before redistribution or reuse.
-`data/r13_derived_data.zip` contains DS1-DS19, including derived matchup
+`data/r20_derived_data.zip` contains DS1-DS19, including derived matchup
 tables, quality-control records, product-radiometry metadata, per-sample
 predictions, gate decisions, reconciliation outputs, small extraction windows,
 request metadata and executable protocols. It contains no manuscript or PDF.

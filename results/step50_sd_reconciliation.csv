@@ -1,0 +1,6 @@
+table,quantity,sample_sd_ddof1
+Table 10,pooled delta,0.03947369834531073
+Table 10,macro delta,0.025823226112416553
+Table 11,same_day delta,0.01351819010348064
+Table 11,within_1d delta,0.010115010486230102
+Table 11,within_3d delta,0.009786296874577206

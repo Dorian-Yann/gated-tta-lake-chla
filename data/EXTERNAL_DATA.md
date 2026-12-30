@@ -1,6 +1,6 @@
 # External data sources and permitted roles
 
-This file records the official sources used by the R9-R13 external experiments.
+This file records the official sources used by the R9-R20 external experiments.
 The repository does not relicense third-party archives. The licence, citation
 and redistribution terms on each linked official record remain controlling.
 Large source archives and full satellite scenes are intentionally excluded from
@@ -8,8 +8,9 @@ the GitHub repository.
 
 ## U.S. matchup archive
 
-The included Landsat-8 and Sentinel-2 tables are derived from the companion
-package described in `data/README.md` and are distributed under CC BY 4.0.
+The included mixed-Landsat (LC08, LC09 and LE07) and Sentinel-2 tables are
+derived from the companion package described in `data/README.md` and are
+distributed under CC BY 4.0.
 These tables support the main source-domain experiments.
 
 ## GLORIA hyperspectral archive
@@ -78,9 +79,11 @@ separates same-day, plus/minus-one-day and plus/minus-three-day tracks.
 
 ## Derived evidence included with the submission
 
-`data/r13_derived_data.zip` contains the derived DS1-DS19 files:
+`data/r20_derived_data.zip` contains the derived DS1-DS19 files:
 matchup and QC tables, radiometric metadata, per-sample predictions, gate
 batches, independent reconciliation, extraction windows and request metadata.
 It contains no manuscript source, PDF or cover letter. These derived files
 support auditing of the published results; they do not replace the official
-source archives or their licences.
+source archives or their licences. R20 updates DS18 and DS15 with the corrected
+WEIS paired-covered support, per-lake sensitivity anchors, sample-SD
+reconciliation and current executable scripts.

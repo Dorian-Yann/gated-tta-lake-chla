@@ -29,7 +29,9 @@ def summarize(df, study, estimand):
 def prepare(path, study):
     d = pd.read_csv(path)
     d = d[~d.corrupt].copy()
-    d["fallback"] = d.rmse_gated.isna()
+    # Rejection is explicit in every stream. WEIS stores the frozen fallback RMSE
+    # on rejected rows, so isna() alone would incorrectly retain them as covered.
+    d["fallback"] = d.decision.eq("reject") | d.rmse_gated.isna()
     d["rmse_gated_eval"] = d.rmse_gated.fillna(d.rmse_frozen)
     d["harm_gated_eval"] = np.where(d.fallback, False, d.harm_gated)
     rows = [summarize(d, study, "all_clean_frozen_fallback"),
@@ -52,7 +54,7 @@ def main():
     out.to_csv(RES / "step44_operational_estimands.csv", index=False)
     assert len(usd) == 280 and len(wd) == 110
     assert len(usd[~usd.fallback]) == 271 and int(usd.decision.eq("adapt").sum()) == 49
-    assert int(wd.decision.eq("adapt").sum()) == 15
+    assert len(wd[~wd.fallback]) == 108 and int(wd.decision.eq("adapt").sum()) == 15
     print(out.to_string(index=False))
 
 

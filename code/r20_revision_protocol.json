@@ -1,0 +1,27 @@
+{
+  "protocol_id": "r20_reviewer_revision_v1",
+  "base_snapshot": "R13 / v1.2.0",
+  "scope": "Source-backed reviewer corrections and delivery verification without changing the main experimental pipeline or headline harm results",
+  "scientific_changes": [
+    "Correct WEIS paired common-covered support by excluding the two rejected events, yielding 108 events",
+    "Report joint zero-harm candidate retained-gain range as 0.8-44.7 percent",
+    "Report sample standard deviation across five seeds with ddof=1",
+    "Add per-lake and leave-one-lake-out WEIS sensitivity anchors",
+    "Clarify mixed-Landsat scenario naming, gain-ratio provenance and log-space physical guardrail bounds"
+  ],
+  "commands": [
+    "python code/step44_operational_estimands.py",
+    "python code/step50_r20_revision_anchors.py",
+    "python code/step51_r20_revision_verification.py",
+    "python code/step52_r20_package_sync.py"
+  ],
+  "command_scope": {
+    "step44": "Rebuilds harmonized operational estimands from released batch tables",
+    "step50": "Rebuilds WEIS lake sensitivity, sample-SD and guardrail anchors from released tables",
+    "step51": "Verifies the complete local R20 manuscript workspace and delivery archives; it is not a fresh-clone numerical pipeline",
+    "step52": "Synchronizes local Water delivery archives; it is not a fresh-clone numerical pipeline"
+  },
+  "verification_record": "results/step51_r20_revision_verification.json",
+  "derived_data_archive": "data/r20_derived_data.zip",
+  "public_content_policy": "No manuscript source, manuscript or supplement PDF, cover letter, review report, submission package, full satellite scene, third-party raw archive or credentials"
+}

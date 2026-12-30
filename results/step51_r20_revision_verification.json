@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "revision": "R20 reviewer-driven correction and delivery verification",
+  "n_checks": 18,
+  "checks": [
+    {
+      "check_id": "OLD_MAIN_TEXT_ABSENT",
+      "status": "passed",
+      "evidence": "main_mdpi.tex",
+      "result": []
+    },
+    {
+      "check_id": "OLD_SUPP_TEXT_ABSENT",
+      "status": "passed",
+      "evidence": "supplement.tex",
+      "result": []
+    },
+    {
+      "check_id": "NEW_MAIN_TEXT_PRESENT",
+      "status": "passed",
+      "evidence": "main_mdpi.tex",
+      "result": []
+    },
+    {
+      "check_id": "NEW_SUPP_TEXT_PRESENT",
+      "status": "passed",
+      "evidence": "supplement.tex",
+      "result": []
+    },
+    {
+      "check_id": "WEIS_PAIRED_COVERED",
+      "status": "passed",
+      "evidence": "step44_operational_estimands.csv",
+      "result": {
+        "study": "WEIS_primary",
+        "estimand": "paired_common_covered",
+        "n_events": 108,
+        "n_seeds": 5,
+        "n_adapt": 15,
+        "n_harm_uncond": 58,
+        "n_harm_gated": 2,
+        "rmse_frozen": 0.5590334067417578,
+        "rmse_uncond": 0.5836729714572554,
+        "rmse_gated": 0.5586010940590969,
+        "harm_uncond_rate": 0.5370370370370371,
+        "harm_gated_rate": 0.0185185185185185
+      }
+    },
+    {
+      "check_id": "US_CAUSAL_SEEDS",
+      "status": "passed",
+      "evidence": "step44_operational_estimands.csv",
+      "result": {
+        "n_seeds": 5
+      }
+    },
+    {
+      "check_id": "JOINT_ZERO_RANGE",
+      "status": "passed",
+      "evidence": "step22_joint_feasibility_grid_uniform5.csv",
+      "result": {
+        "n_cells": 51,
+        "min": 0.8371189565498955,
+        "max": 44.73794316385088
+      }
+    },
+    {
+      "check_id": "RECONSTRUCTION_BOUND",
+      "status": "passed",
+      "evidence": "step42_r12_input_label_verification.json and manuscript",
+      "result": 1.1102230246251565e-16
+    },
+    {
+      "check_id": "SAMPLE_SD",
+      "status": "passed",
+      "evidence": "step50_sd_reconciliation.csv and manuscript",
+      "result": "ddof=1 for Tables 8, 10 and 11"
+    },
+    {
+      "check_id": "GUARDRAIL",
+      "status": "passed",
+      "evidence": "step50_r20_analysis_anchor.json",
+      "result": {
+        "min_ugL": 0.7635388794407165,
+        "max_ugL": 214.34581443937736
+      }
+    },
+    {
+      "check_id": "WEIS_LAKE_COUNTS",
+      "status": "passed",
+      "evidence": "step50_weis_lake_sensitivity.csv",
+      "result": {
+        "14744": 12,
+        "14788": 1,
+        "14822": 2
+      }
+    },
+    {
+      "check_id": "FIGURES",
+      "status": "passed",
+      "evidence": "results/mdpi and final author Figure 1",
+      "result": {
+        "generated": true,
+        "figure1": true
+      }
+    },
+    {
+      "check_id": "PDF_PAGES",
+      "status": "passed",
+      "evidence": "main_mdpi.pdf and supplement.pdf",
+      "result": {
+        "main": 36,
+        "supplement": 13
+      }
+    },
+    {
+      "check_id": "LOGS",
+      "status": "passed",
+      "evidence": "main, supplement and independent package logs",
+      "result": true
+    },
+    {
+      "check_id": "INDEPENDENT_PAGES",
+      "status": "passed",
+      "evidence": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\output\\r20_main_package_check_20261230_003747\\main_mdpi.pdf",
+      "result": 36
+    },
+    {
+      "check_id": "MAIN_ZIP",
+      "status": "passed",
+      "evidence": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\water_main_package.zip",
+      "result": {
+        "bytes": 4260805,
+        "md5": "3c05c5aa2b20baa05f06bd217ca417a0"
+      }
+    },
+    {
+      "check_id": "SUPPLEMENTARY_ZIP",
+      "status": "passed",
+      "evidence": "C:\\Users\\15203\\Desktop\\\u6c34\u8272\u9a8c\u8bc1\u95e8\\paper_mdpi\\water_supplementary_files.zip",
+      "result": {
+        "bytes": 11450838,
+        "md5": "1f68705b25aaf2738fb8b84990e5e499"
+      }
+    },
+    {
+      "check_id": "AI_DISCLOSURE_UNCHANGED",
+      "status": "passed",
+      "evidence": "main_mdpi.tex Acknowledgments",
+      "result": "language polishing and LaTeX typesetting only"
+    }
+  ],
+  "scope": "Confirmed internal errors, method wording, figures, manuscript/supplement logs, independent compilation and nested delivery archives"
+}
